@@ -71,7 +71,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div>
     <h1>Życzenia i piosenki z&nbsp;imieniem Twoich bliskich</h1>
     <p class="lead">Krótki film z życzeniami albo piosenka z teledyskiem — z imionami, rysowanymi obrazkami i muzyką. Do wysłania na Messengerze, WhatsAppie albo do puszczenia na telewizorze przy wigilijnym stole.</p>
-    <div class="cta"><a class="btn gold" href="#zamow">Zamów życzenia</a><a class="btn ghost" href="#przyklady">Zobacz przykłady</a></div>
+    <div class="cta"><a class="btn gold" href="#zamow">Zamów życzenia</a><a class="btn ghost" href="#przyklady">Zobacz przykłady</a><a class="btn ghost" href="https://m.me/61597068827929" target="_blank" rel="noopener">Napisz na Messengerze</a></div>
     <ul class="ticks"><li>Najpierw tekst do akceptacji, potem film</li><li>Gotowe zwykle w 1–2 dni</li><li>Robi to człowiek, nie automat — każdy film sprawdzam sam</li></ul>
   </div>
   <div class="scene" aria-label="Przykład: film z życzeniami na telefonie i teledysk na telewizorze">
@@ -237,7 +237,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
 <script>
 {
   // Dane do uzupełnienia przed publikacją strony
-  const KONTAKT = { imie: "Witold Krawczyk", email: "zyczeniasuper@gmail.com", telefon: "", messenger: "" };
+  const KONTAKT = { imie: "Witold Krawczyk", email: "zyczeniasuper@gmail.com", telefon: "", messenger: "61597068827929", facebook: "https://www.facebook.com/profile.php?id=61597068827929" };
 
   const pics = [
     ["kulig-3.jpg", "Kulig", "teledysk do piosenki"], ["koledn-7.jpg", "Kolędnicy", "teledysk do kolędy"],
@@ -265,7 +265,9 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     const parts = [];
     if (KONTAKT.telefon) parts.push("tel. " + KONTAKT.telefon);
     if (KONTAKT.email) parts.push(KONTAKT.email);
-    return parts.map((x) => x.includes("@") ? `<a href="mailto:${esc(x)}">${esc(x)}</a>` : esc(x)).join(" · ");
+    let h = parts.map((x) => x.includes("@") ? `<a href="mailto:${esc(x)}">${esc(x)}</a>` : esc(x)).join(" · ");
+    if (KONTAKT.facebook) h += ` · <a href="${KONTAKT.facebook}" target="_blank" rel="noopener">Facebook</a>`;
+    return h;
   };
   document.getElementById("contact2").innerHTML = contactLine();
   document.getElementById("seller").textContent = "Sprzedawca: " + KONTAKT.imie + " (działalność nierejestrowana). Filmowe życzenia i piosenki z teledyskiem na zamówienie.";
