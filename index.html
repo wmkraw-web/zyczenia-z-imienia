@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Życzenia z imieniem</title>
+<meta name="claude:search" content="Strona oferty: filmowe życzenia i piosenki z teledyskiem z imieniem bliskiej osoby, robione na zamówienie. Zawiera przykłady ilustracji, cennik, opis zamawiania, formularz zamówienia i pytania. Ciepły, zimowy wygląd z rysowanymi obrazkami, jak lokalna pracownia prezentów.">
+<meta name="description" content="Filmowe życzenia i piosenki z teledyskiem z imieniem Twoich bliskich. Robione ręcznie, tekst do akceptacji, gotowe w 1–2 dni.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ciepły, sąsiedzki, jak kartka świąteczna od kogoś, kogo znasz
+   IDEA: kartka z życzeniami, która ożywa — telefon i telewizor z filmem w środku
+   PICTURE: telefon z życzeniami „Wesołych Świąt! Ewo i Marku” nad zimowym obrazkiem z kuligu + ekran z kolędnikami
+   COLOUR/TYPE: żurawinowa czerwień + śnieżna biel + złoto świecy; Baloo 2 + Nunito
+   LAYOUT: pełne pasy kolorów, cennik kartami, formularz w jednej kolumnie */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1b1013);--ink:light-dark(#2b171c,#f7ece9);--soft:light-dark(#6d5257,#cdb3b8);--red:#a3172f;--red2:light-dark(#7d0f22,#5e0b19);--gold:#f3b33d;--card:light-dark(#fff,#2a191d);--line:light-dark(#ecdcd8,#45292f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:800 17px Nunito,sans-serif}
+.btn.gold{background:var(--gold);color:#2b171c}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--red2);color:#fff;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font:800 22px "Baloo 2",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:700}.nav a{text-decoration:none;opacity:.9}.nav a:hover{opacity:1;text-decoration:underline}
+.top .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.nav{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.6 8.4 9 .8-6.8 6 2 8.9L16 22.4 8.2 27.1l2-8.9-6.8-6 9-.8z" fill="#f3b33d"/></svg>Życzenia z imieniem</a>
+  <nav class="nav"><a href="#przyklady">Przykłady</a><a href="#cennik">Cennik</a><a href="#jak">Jak to działa</a><a href="#pytania">Pytania</a></nav>
+  <a class="btn gold" href="#zamow">Zamów</a>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:radial-gradient(60px 26px at 10% 100%,var(--bg) 98%,transparent),radial-gradient(90px 34px at 35% 100%,var(--bg) 98%,transparent),radial-gradient(70px 28px at 62% 100%,var(--bg) 98%,transparent),radial-gradient(110px 38px at 90% 100%,var(--bg) 98%,transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:40px}
+.hero h1{font-size:clamp(36px,5.2vw,58px)}
+.hero p.lead{font-size:19px;max-width:34em;color:#ffe9ea}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-weight:700}
+.ticks li::before{content:"✓";color:var(--gold);margin-right:8px}
+.scene{position:relative;min-height:440px}
+.tv{position:absolute;right:0;top:10px;width:86%;aspect-ratio:16/9;border-radius:14px;border:10px solid #1f1215;background:#000 center/cover;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.tv::after{content:"";position:absolute;left:38%;right:38%;bottom:-34px;height:22px;background:#1f1215;border-radius:0 0 10px 10px}
+.phone{position:absolute;left:0;bottom:0;width:min(46%,230px);aspect-ratio:9/18.5;border-radius:30px;border:9px solid #1f1215;background:#123 center/cover;box-shadow:0 24px 50px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#fff}
+.phone .g{margin-top:22%;font:800 clamp(20px,2.6vw,28px)/1.05 "Baloo 2",sans-serif;text-shadow:0 3px 14px rgba(0,0,0,.8);padding:0 8px}
+.phone .n{font:800 clamp(16px,2vw,21px) "Baloo 2",sans-serif;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.phone .l{margin-bottom:18%;font-weight:800;font-size:13px;padding:0 10px;text-shadow:0 2px 8px #000}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(470px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.scene{min-height:360px}}
+</style>
+<section class="hero band" id="start"><div class="wrap">
+  <div>
+    <h1>Życzenia i piosenki z&nbsp;imieniem Twoich bliskich</h1>
+    <p class="lead">Krótki film z życzeniami albo piosenka z teledyskiem — z imionami, rysowanymi obrazkami i muzyką. Do wysłania na Messengerze, WhatsAppie albo do puszczenia na telewizorze przy wigilijnym stole.</p>
+    <div class="cta"><a class="btn gold" href="#zamow">Zamów życzenia</a><a class="btn ghost" href="#przyklady">Zobacz przykłady</a></div>
+    <ul class="ticks"><li>Najpierw tekst do akceptacji, potem film</li><li>Gotowe zwykle w 1–2 dni</li><li>Robi to człowiek, nie automat — każdy film sprawdzam sam</li></ul>
+  </div>
+  <div class="scene" aria-label="Przykład: film z życzeniami na telefonie i teledysk na telewizorze">
+    <div class="tv" style="background-image:url(img/koledn-7.jpg)"></div>
+    <div class="phone" style="background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.35)),url(img/kulig-3.jpg);background-position:42% center">
+      <div class="snow" aria-hidden="true"></div>
+      <div><div class="g">Wesołych Świąt!</div><div class="n">Ewo i Marku</div></div>
+      <div class="l">Niech pierwsza gwiazdka przyniesie spokój</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ex-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip figcaption{padding:10px 14px;font-weight:700}.strip figcaption span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:10px}
+.vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vids video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vids figcaption{padding:10px 14px;font-weight:700}.vids figcaption span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="przyklady"><div class="wrap">
+  <div class="ex-head"><div><h2>Tak to wygląda</h2><p style="margin:0;color:var(--soft)">Kadry z moich teledysków i bajek. Każdy film rysowany jest od nowa — pod Twoją okazję i Twoich bliskich.</p></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Poprzedni">‹</button><button type="button" id="next" aria-label="Następny">›</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+  <h3 style="margin-top:26px">Posłuchaj fragmentów</h3>
+  <div class="vids">
+    <figure><video controls preload="none" playsinline poster="film/jest-tu-miejsce.jpg" src="film/jest-tu-miejsce.mp4"></video><figcaption>„Jest tu miejsce” <span>fragment teledysku, 40 s</span></figcaption></figure>
+    <figure><video controls preload="none" playsinline poster="film/wracam-na-swieta.jpg" src="film/wracam-na-swieta.mp4"></video><figcaption>„Wracam na święta” <span>fragment teledysku, 42 s</span></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:22px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.p.hit{border:3px solid var(--red)}
+.p .tag{align-self:start;background:var(--red);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.p .price{font:800 40px/1 "Baloo 2",sans-serif;color:var(--red);margin:6px 0 4px;white-space:nowrap}
+:root[data-theme=dark] .p .price{color:var(--gold)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p .price{color:var(--gold)}}
+.p ul{padding-left:18px;margin:8px 0 16px;flex:1}.p .btn{background:var(--red);color:#fff}
+.extra{margin-top:16px;color:var(--soft)}
+</style>
+<section class="band" id="cennik" style="background:light-dark(#fbefec,#24151a)"><div class="wrap">
+  <h2>Cennik</h2>
+  <p style="margin:0;color:var(--soft)">Jedna cena, bez ukrytych kosztów. W każdej cenie: tekst do akceptacji i jedna poprawka.</p>
+  <div class="prices">
+    <div class="p"><h3>Życzenia z imieniem</h3><div class="price">29 zł</div><ul><li>film 20–40 s, pionowy (na telefon)</li><li>duży napis z imionami, 5 linijek życzeń, Wasz podpis</li><li>rysowane obrazki i muzyka</li></ul><a class="btn" href="#zamow" data-prod="Życzenia (29 zł)">Wybieram</a></div>
+    <div class="p hit"><span class="tag">Najczęściej wybierane</span><h3>Życzenia z lektorem</h3><div class="price">39 zł</div><ul><li>wszystko z wersji podstawowej</li><li>ciepły głos czyta życzenia i imiona</li><li>do wyboru głos kobiecy lub męski</li></ul><a class="btn" href="#zamow" data-prod="Życzenia z lektorem (39 zł)">Wybieram</a></div>
+    <div class="p"><h3>Piosenka z teledyskiem</h3><div class="price">99 zł</div><ul><li>piosenka z imieniem i Waszymi wspomnieniami</li><li>rysowany teledysk z napisami, 1,5–2,5 min</li><li>plik wideo + plik MP3</li></ul><a class="btn" href="#zamow" data-prod="Piosenka z teledyskiem (99 zł)">Wybieram</a></div>
+    <div class="p"><h3>Piosenka dla grupy przedszkolnej</h3><div class="price">199 zł</div><ul><li>piosenka „naszej grupy” z teledyskiem</li><li>na zakończenie roku, pożegnanie, Dzień Babci</li><li>format na rzutnik i telewizor</li></ul><a class="btn" href="#zamow" data-prod="Piosenka dla grupy (199 zł)">Wybieram</a></div>
+  </div>
+  <p class="extra">Dodatkowo: życzenia z ruchomymi obrazkami 49 zł · sama piosenka MP3 59 zł · ekspres w 24 h +20 zł · zmiana po gotowym filmie +15 zł.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;padding:18px 18px 18px 70px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b171c;font:800 22px/40px "Baloo 2";text-align:center}
+.steps b{display:block;font-size:18px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 32px;margin-top:30px}
+.why p{margin:0}
+</style>
+<section class="band" id="jak"><div class="wrap">
+  <h2>Jak to działa</h2>
+  <ol class="steps">
+    <li><b>Piszesz, dla kogo</b>Imiona, okazja, od kogo i parę słów o tej osobie — przez formularz niżej albo wiadomość.</li>
+    <li><b>Dostajesz tekst</b>Odsyłam życzenia albo słowa piosenki. Poprawiamy, aż będą dobre.</li>
+    <li><b>Płacisz</b>BLIK na telefon albo przelew — dopiero po akceptacji tekstu.</li>
+    <li><b>Dostajesz film</b>Zwykle w 1–2 dni: plik do wysłania i link w pełnej jakości.</li>
+  </ol>
+  <div class="why">
+    <p><b>Każdy film jest inny.</b> Obrazki rysowane są pod Twoją okazję, a nie wstawiane do gotowego szablonu.</p>
+    <p><b>Uczciwie:</b> obrazki, muzykę i głos tworzę z pomocą sztucznej inteligencji, a tekst, montaż i każdy szczegół sprawdzam ręcznie.</p>
+    <p><b>Sprawdzam imiona dwa razy.</b> Błąd w imieniu poprawiam od razu i za darmo.</p>
+    <p><b>Bez zdjęć, jeśli nie chcesz.</b> Postacie są rysowane — nie potrzebuję zdjęć Twoich bliskich.</p>
+  </div>
+</div></section>
+
+<style>
+.order{background:var(--red2);color:#fff}
+.order .wrap{max-width:720px}
+form{display:grid;gap:14px;margin-top:18px}
+label{font-weight:800;display:grid;gap:6px}
+input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:0;background:#fff;color:#2b171c;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.hint{font-weight:400;font-size:14px;color:#ffd9dd}
+.out{display:none;background:#fff;color:#2b171c;border-radius:16px;padding:18px;margin-top:18px}
+.out pre{white-space:pre-wrap;font:15px/1.5 Nunito,sans-serif;background:#fbefec;border-radius:10px;padding:12px;margin:10px 0}
+.out .row{display:flex;gap:10px;flex-wrap:wrap}.out .btn{background:var(--red);color:#fff}
+.contact{margin-top:8px;font-size:15px}
+</style>
+<section class="band order" id="zamow"><div class="wrap">
+  <h2>Zamów</h2>
+  <p style="margin:0;color:#ffe3e6">Wypełnij, ile wiesz — resztę dopytam. Nic jeszcze nie płacisz.</p>
+  <form id="f" novalidate>
+    <label>Co zamawiasz<select id="prod"><option>Życzenia (29 zł)</option><option selected>Życzenia z lektorem (39 zł)</option><option>Życzenia z ruchomymi obrazkami (49 zł)</option><option>Piosenka z teledyskiem (99 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option>Piosenka dla grupy (199 zł)</option></select></label>
+    <div class="two">
+      <label>Okazja<select id="occ"><option>Boże Narodzenie</option><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Inna</option></select></label>
+      <label>Na kiedy<input id="when" type="text" placeholder="np. 23 grudnia"></label>
+    </div>
+    <label>Dla kogo <span class="hint">tak, jak ma być na ekranie, np. „Babciu i Dziadku”</span><input id="to" type="text" autocomplete="off"></label>
+    <label>Od kogo <span class="hint">podpis na końcu, np. „Ania, Tomek i dzieci”</span><input id="from" type="text" autocomplete="off"></label>
+    <label>Coś o tej osobie <span class="hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
+    <label>Twoje imię i kontakt <span class="hint">telefon albo e-mail, żebym mógł odesłać tekst</span><input id="me" type="text" autocomplete="name"></label>
+    <button class="btn gold" type="submit">Przygotuj zamówienie</button>
+  </form>
+  <div class="out" id="out" role="status">
+    <b>Twoje zamówienie — wyślij mi je jednym z tych sposobów:</b>
+    <pre id="msg"></pre>
+    <div class="row"><button class="btn" type="button" id="copy">Skopiuj tekst</button><a class="btn" id="mail" href="#">Wyślij e-mailem</a><a class="btn" id="msgr" href="#">Napisz na Messengerze</a></div>
+    <p class="contact" id="contact"></p>
+  </div>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+summary::after{content:"+";font-size:26px;color:var(--red)}details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--soft)}
+#pytania .wrap{max-width:820px}
+</style>
+<section class="band" id="pytania"><div class="wrap">
+  <h2>Pytania</h2>
+  <details><summary>Ile czeka się na film?</summary><p>Życzenia zwykle 1–2 dni od akceptacji tekstu, piosenka z teledyskiem do 4 dni, piosenka dla grupy do 10 dni. Ekspres w 24 godziny za dopłatą 20 zł, jeśli mam wolne miejsce. Zamówienia na Boże Narodzenie przyjmuję do 20 grudnia.</p></details>
+  <details><summary>Jak płacę?</summary><p>BLIK na telefon albo przelew. Płacisz dopiero wtedy, gdy zaakceptujesz tekst życzeń lub piosenki.</p></details>
+  <details><summary>Co, jeśli coś mi się nie spodoba?</summary><p>Tekst poprawiamy przed zrobieniem filmu — jedna poprawka jest w cenie. Jeśli w gotowym filmie jest mój błąd (np. literówka w imieniu), poprawiam od razu i za darmo. Inne zmiany po gotowym filmie kosztują 15 zł.</p></details>
+  <details><summary>W jakim formacie dostanę film?</summary><p>Plik MP4. Życzenia są pionowe — idealne na telefon. Teledysk możesz dostać poziomo (na telewizor lub laptop) albo pionowo. Wysyłam plik i link do pobrania w pełnej jakości, bo Messenger zmniejsza jakość.</p></details>
+  <details><summary>Czy używacie sztucznej inteligencji?</summary><p>Tak — obrazki, muzyka i głos lektora powstają z pomocą AI. Tekst, wybór kadrów, montaż i sprawdzenie każdego szczegółu robię sam. Dzięki temu cena jest niska, a film i tak jest tylko Twój.</p></details>
+  <details><summary>Czy muszę wysyłać zdjęcia?</summary><p>Nie. Postacie na filmach są rysowane. Zdjęć dzieci nie przyjmuję bez wyraźnej zgody rodziców.</p></details>
+  <details><summary>Czy mogę wrzucić film na Facebooka?</summary><p>Tak, film jest Twój do prywatnego użytku: możesz go wysyłać bliskim i publikować na swoich profilach.</p></details>
+</div></section>
+
+<style>
+footer{background:#1f1215;color:#e9d6d9;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:8px 0}footer summary{font-size:15px;color:#fff}footer details p{color:#cdb3b8}
+</style>
+<footer class="band"><div class="wrap">
+  <div><h3>Życzenia z imieniem</h3><p id="seller"></p></div>
+  <div><h3>Kontakt</h3><p id="contact2"></p></div>
+  <div>
+    <details><summary>Regulamin w skrócie</summary><p>Każdy film robię indywidualnie na Twoje zamówienie. Zamówienie zaczyna się od akceptacji tekstu i płatności. Ponieważ film jest robiony według Twoich wskazówek, po jego wykonaniu nie przysługuje zwrot — przysługuje bezpłatna poprawka moich błędów. Reklamacje przyjmuję mailowo (zyczeniasuper@gmail.com) i odpowiadam w ciągu 14 dni. Sprzedawca: Witold Krawczyk, działalność nierejestrowana.</p></details>
+    <details><summary>Prywatność</summary><p>Zbieram tylko dane potrzebne do zrobienia filmu i kontaktu: imiona, okazję, kilka szczegółów i Twój kontakt. Nie przekazuję ich nikomu poza narzędziami, w których powstaje film. Po miesiącu od wykonania usuwam materiały, zostawiam tylko zapis sprzedaży wymagany przepisami.</p></details>
+  </div>
+</div></footer>
+
+<script>
+{
+  // Dane do uzupełnienia przed publikacją strony
+  const KONTAKT = { imie: "Witold Krawczyk", email: "zyczeniasuper@gmail.com", telefon: "", messenger: "" };
+
+  const pics = [
+    ["kulig-3.jpg", "Kulig", "teledysk do piosenki"], ["koledn-7.jpg", "Kolędnicy", "teledysk do kolędy"],
+    ["calin-4.jpg", "Calineczka", "bajka dla przedszkolaków"], ["kulig-5.jpg", "Kulig", "zimowa przejażdżka"],
+    ["koledn-0.jpg", "Kolędnicy", "wieczór w wiosce"], ["calin-1.jpg", "Calineczka", "nad stawem"],
+    ["kulig-7.jpg", "Kulig", "przy ognisku"], ["koledn-6.jpg", "Kolędnicy", "z gwiazdą"], ["calin-5.jpg", "Calineczka", "wiosenny finał"]
+  ];
+  const strip = document.getElementById("strip");
+  strip.innerHTML = pics.map(([f, t, s]) => `<figure><img src="img/${f}" alt="${t} — ${s}" loading="lazy"><figcaption>${t}<span>${s}</span></figcaption></figure>`).join("");
+  const move = (d) => strip.scrollBy({ left: d * (strip.firstElementChild.offsetWidth + 16), behavior: "smooth" });
+  document.getElementById("prev").onclick = () => move(-1);
+  document.getElementById("next").onclick = () => move(1);
+  strip.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
+
+  const snow = document.querySelector(".snow");
+  snow.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${5 + (i % 5)}s;animation-delay:-${i * 0.7}s;width:${3 + (i % 3) * 2}px;height:${3 + (i % 3) * 2}px"></i>`).join("");
+
+  for (const a of document.querySelectorAll("[data-prod]")) a.addEventListener("click", () => {
+    const sel = document.getElementById("prod");
+    for (const o of sel.options) if (o.text.startsWith(a.dataset.prod.split(" (")[0])) sel.value = o.value;
+  });
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const contactLine = () => {
+    const parts = [];
+    if (KONTAKT.telefon) parts.push("tel. " + KONTAKT.telefon);
+    if (KONTAKT.email) parts.push(KONTAKT.email);
+    return parts.map((x) => x.includes("@") ? `<a href="mailto:${esc(x)}">${esc(x)}</a>` : esc(x)).join(" · ");
+  };
+  document.getElementById("contact2").innerHTML = contactLine();
+  document.getElementById("seller").textContent = "Sprzedawca: " + KONTAKT.imie + " (działalność nierejestrowana). Filmowe życzenia i piosenki z teledyskiem na zamówienie.";
+
+  const f = document.getElementById("f");
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const text = [
+      "Dzień dobry, chcę zamówić: " + v("prod"),
+      "Okazja: " + v("occ") + (v("when") ? ", na: " + v("when") : ""),
+      "Dla kogo: " + (v("to") || "—"),
+      "Od kogo: " + (v("from") || "—"),
+      v("about") ? "O tej osobie: " + v("about") : "",
+      "Kontakt: " + (v("me") || "—")
+    ].filter(Boolean).join("\n");
+    document.getElementById("msg").textContent = text;
+    const mail = document.getElementById("mail"), msgr = document.getElementById("msgr");
+    mail.href = KONTAKT.email ? "mailto:" + KONTAKT.email + "?subject=" + encodeURIComponent("Zamówienie: " + v("prod")) + "&body=" + encodeURIComponent(text) : "#";
+    mail.style.display = KONTAKT.email ? "" : "none";
+    msgr.href = KONTAKT.messenger ? "https://m.me/" + KONTAKT.messenger : "#";
+    msgr.style.display = KONTAKT.messenger ? "" : "none";
+    document.getElementById("contact").innerHTML = "Albo skopiuj tekst i wyślij na adres: " + contactLine() + ". Odpowiadam zwykle tego samego dnia.";
+    const out = document.getElementById("out"); out.style.display = "block"; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById("msg").textContent); e.target.textContent = "Skopiowano ✓"; }
+    catch { e.target.textContent = "Zaznacz tekst i skopiuj ręcznie"; }
+  });
+}
+</script>
+</body>
+</html>
