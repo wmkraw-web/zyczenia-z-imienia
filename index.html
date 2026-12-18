@@ -28,6 +28,11 @@ a{color:inherit}.wrap{max-width:1180px;margin:0 auto}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.termin{display:inline-block;margin:0 0 12px;padding:8px 14px;border-radius:12px;background:var(--gold);color:#2b171c;font-weight:800}
+.dol{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;gap:10px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:var(--red2);box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+.dol a{flex:1;text-align:center}
+.dol .ghost{color:#fff;border-color:rgba(255,255,255,.8)}
+@media(max-width:820px){.dol.on{display:flex}body{padding-bottom:76px}}
 </style>
 </head>
 <body>
@@ -72,6 +77,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <h1>Życzenia i piosenki z&nbsp;imieniem Twoich bliskich</h1>
     <p class="lead">Krótki film z życzeniami albo piosenka z teledyskiem — z imionami, rysowanymi obrazkami i muzyką. Do wysłania na Messengerze, WhatsAppie albo do puszczenia na telewizorze przy wigilijnym stole.</p>
     <div class="cta"><a class="btn gold" href="#zamow">Zamów życzenia</a><a class="btn ghost" href="#przyklady">Zobacz przykłady</a><a class="btn ghost" href="https://m.me/61597068827929" target="_blank" rel="noopener">Napisz na Messengerze</a></div>
+    <p class="termin" id="termin" hidden></p>
     <ul class="ticks"><li>Najpierw tekst do akceptacji, potem film</li><li>Gotowe zwykle w 1–2 dni</li><li>Robi to człowiek, nie automat — każdy film sprawdzam sam</li></ul>
   </div>
   <div class="scene" aria-label="Przykład: film z życzeniami na telefonie i teledysk na telewizorze">
@@ -219,7 +225,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="out" id="out" role="status">
     <b>Twoje zamówienie — wyślij mi je jednym z tych sposobów:</b>
     <pre id="msg"></pre>
-    <div class="row"><button class="btn" type="button" id="copy">Skopiuj tekst</button><a class="btn" id="mail" href="#">Wyślij e-mailem</a><a class="btn" id="msgr" href="#">Napisz na Messengerze</a></div>
+    <div class="row"><button class="btn" type="button" id="copy">Skopiuj tekst</button><a class="btn" id="mail" href="#">Wyślij e-mailem</a><a class="btn" id="msgr" href="#" target="_blank" rel="noopener">Napisz na Messengerze</a></div>
     <p class="contact" id="contact"></p>
   </div>
 </div></section>
@@ -258,6 +264,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   </div>
 </div></footer>
 
+<div class="dol" id="dol"><a class="btn gold" href="#zamow">Zamów</a><a class="btn ghost" href="https://m.me/61597068827929" target="_blank" rel="noopener">Messenger</a></div>
 <script>
 {
   // Dane do uzupełnienia przed publikacją strony
@@ -275,6 +282,21 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   document.getElementById("prev").onclick = () => move(-1);
   document.getElementById("next").onclick = () => move(1);
   strip.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); });
+
+  // Termin świąteczny i kolejność sekcji zmieniają się same według daty
+  const teraz = new Date();
+  const termin = document.getElementById("termin");
+  if (teraz < new Date(2026, 11, 23)) { termin.textContent = "🎄 Zamówienia na święta przyjmuję do 22 grudnia"; termin.hidden = false; }
+  else if (teraz < new Date(2027, 0, 1)) { termin.textContent = "Na święta już nie zdążę — zamów życzenia noworoczne albo Laurkę na Dzień Babci"; termin.hidden = false; }
+  // do świąt najpierw oferta świąteczna (przykłady i cennik), Laurka niżej; od 25.12 Laurka wraca na górę
+  if (teraz < new Date(2026, 11, 25)) document.getElementById("jak").before(document.getElementById("dzien-babci"));
+
+  // pasek „Zamów” na dole ekranu telefonu – znika przy formularzu
+  const dol = document.getElementById("dol"), start = document.getElementById("start"), zamow = document.getElementById("zamow");
+  const widac = { start: true, zamow: false };
+  const odswiez = () => dol.classList.toggle("on", !widac.start && !widac.zamow);
+  new IntersectionObserver((w) => { for (const x of w) widac[x.target.id] = x.isIntersecting; odswiez(); }).observe(start);
+  new IntersectionObserver((w) => { for (const x of w) widac[x.target.id] = x.isIntersecting; odswiez(); }).observe(zamow);
 
   const snow = document.querySelector(".snow");
   snow.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${5 + (i % 5)}s;animation-delay:-${i * 0.7}s;width:${3 + (i % 3) * 2}px;height:${3 + (i % 3) * 2}px"></i>`).join("");
@@ -316,6 +338,12 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     msgr.style.display = KONTAKT.messenger ? "" : "none";
     document.getElementById("contact").innerHTML = "Albo skopiuj tekst i wyślij na adres: " + contactLine() + ". Odpowiadam zwykle tego samego dnia.";
     const out = document.getElementById("out"); out.style.display = "block"; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  document.getElementById("msgr").addEventListener("click", async (e) => {
+    const przycisk = e.currentTarget;
+    try { await navigator.clipboard.writeText(document.getElementById("msg").textContent); } catch { }
+    przycisk.textContent = "Skopiowano – wklej w rozmowie ✓";
+    document.getElementById("contact").innerHTML = "<b>Treść zamówienia jest skopiowana.</b> W Messengerze przytrzymaj pole wiadomości i wybierz „Wklej”. " + contactLine();
   });
   document.getElementById("copy").addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText(document.getElementById("msg").textContent); e.target.textContent = "Skopiowano ✓"; }
