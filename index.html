@@ -12,7 +12,7 @@
 <style>
 /* VOICE: ciepły, sąsiedzki, jak kartka świąteczna od kogoś, kogo znasz
    IDEA: kartka z życzeniami, która ożywa — telefon i telewizor z filmem w środku
-   PICTURE: telefon z życzeniami „Wesołych Świąt! Ewo i Marku” nad zimowym obrazkiem z kuligu + ekran z kolędnikami
+   PICTURE: telefon z życzeniami „Szczęśliwego Nowego Roku! Ewo i Marku” nad zimowym obrazkiem z kuligu + ekran z kolędnikami
    COLOUR/TYPE: żurawinowa czerwień + śnieżna biel + złoto świecy; Baloo 2 + Nunito
    LAYOUT: pełne pasy kolorów, cennik kartami, formularz w jednej kolumnie */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1b1013);--ink:light-dark(#2b171c,#f7ece9);--soft:light-dark(#6d5257,#cdb3b8);--red:#a3172f;--red2:light-dark(#7d0f22,#5e0b19);--gold:#f3b33d;--card:light-dark(#fff,#2a191d);--line:light-dark(#ecdcd8,#45292f)}
@@ -75,7 +75,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <section class="hero band" id="start"><div class="wrap">
   <div>
     <h1>Życzenia i piosenki z&nbsp;imieniem Twoich bliskich</h1>
-    <p class="lead">Krótki film z życzeniami albo piosenka z teledyskiem — z imionami, rysowanymi obrazkami i muzyką. Do wysłania na Messengerze, WhatsAppie albo do puszczenia na telewizorze przy wigilijnym stole.</p>
+    <p class="lead">Krótki film z życzeniami albo piosenka z teledyskiem — z imionami, rysowanymi obrazkami i muzyką. Do wysłania na Messengerze, WhatsAppie albo do puszczenia na telewizorze, gdy zbierze się rodzina.</p>
     <div class="cta"><a class="btn gold" href="#zamow">Zamów życzenia</a><a class="btn ghost" href="#przyklady">Zobacz przykłady</a><a class="btn ghost" href="https://m.me/61597068827929" target="_blank" rel="noopener">Napisz na Messengerze</a></div>
     <p class="termin" id="termin" hidden></p>
     <ul class="ticks"><li>Najpierw tekst do akceptacji, potem film</li><li>Gotowe zwykle w 1–2 dni</li><li>Robi to człowiek, nie automat — każdy film sprawdzam sam</li></ul>
@@ -84,8 +84,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div class="tv" style="background-image:url(img/koledn-7.jpg)"></div>
     <div class="phone" style="background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.35)),url(img/kulig-3.jpg);background-position:42% center">
       <div class="snow" aria-hidden="true"></div>
-      <div><div class="g">Wesołych Świąt!</div><div class="n">Ewo i Marku</div></div>
-      <div class="l">Niech pierwsza gwiazdka przyniesie spokój</div>
+      <div><div class="g">Szczęśliwego Nowego Roku!</div><div class="n">Ewo i Marku</div></div>
+      <div class="l">Niech każdy dzień przyniesie coś dobrego</div>
     </div>
   </div>
 </div></section>
@@ -213,7 +213,7 @@ textarea{min-height:110px;resize:vertical}
   <form id="f" novalidate>
     <label>Co zamawiasz<select id="prod"><option>Życzenia (29 zł)</option><option selected>Życzenia z lektorem (39 zł)</option><option>Życzenia z ruchomymi obrazkami (49 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option>Piosenka z teledyskiem (99 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option>Piosenka dla grupy (199 zł)</option></select></label>
     <div class="two">
-      <label>Okazja<select id="occ"><option>Boże Narodzenie</option><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Inna</option></select></label>
+      <label>Okazja<select id="occ"><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Boże Narodzenie</option><option>Inna</option></select></label>
       <label>Na kiedy<input id="when" type="text" placeholder="np. 23 grudnia"></label>
     </div>
     <label>Dla kogo <span class="hint">tak, jak ma być na ekranie, np. „Babciu i Dziadku”</span><input id="to" type="text" autocomplete="off"></label>
