@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Życzenia z imieniem</title>
+<title>Życzenia z imieniem — film i piosenka na zamówienie</title>
+<link rel="canonical" href="https://www.zyczeniazimieniem.pl/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:url" content="https://www.zyczeniazimieniem.pl/">
+<meta property="og:title" content="Film i piosenka z imieniem Twoich bliskich">
+<meta property="og:description" content="Laurka na Dzień Babci i Dziadka, życzenia i piosenki z teledyskiem. Płacisz dopiero, gdy tekst Ci się podoba.">
+<meta property="og:image" content="https://www.zyczeniazimieniem.pl/img/podglad-linku.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Strona oferty: filmowe życzenia i piosenki z teledyskiem z imieniem bliskiej osoby, robione na zamówienie. Zawiera przykłady ilustracji, cennik, opis zamawiania, formularz zamówienia i pytania. Ciepły, zimowy wygląd z rysowanymi obrazkami, jak lokalna pracownia prezentów.">
 <meta name="description" content="Filmowe życzenia i piosenki z teledyskiem z imieniem Twoich bliskich. Robione ręcznie, tekst do akceptacji, gotowe w 1–2 dni.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -34,6 +40,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .dol .ghost{color:#fff;border-color:rgba(255,255,255,.8)}
 @media(max-width:820px){.dol.on{display:flex}body{padding-bottom:76px}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -238,10 +245,12 @@ textarea{min-height:110px;resize:vertical}
     <label>Od kogo <span class="hint">podpis na końcu, np. „Ania, Tomek i dzieci”</span><input id="from" type="text" autocomplete="off"></label>
     <label>Coś o tej osobie <span class="hint" id="about-hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
     <label>Twoje imię i kontakt <span class="hint">telefon albo e-mail, żebym mógł odesłać tekst</span><input id="me" type="text" autocomplete="name"></label>
-    <button class="btn gold" type="submit">Przygotuj zamówienie</button>
+    <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <p id="blad" role="alert" style="margin:0;font-weight:800" hidden></p>
+    <button class="btn gold" type="submit" id="wyslij">Przygotuj zamówienie</button>
   </form>
   <div class="out" id="out" role="status">
-    <b>Twoje zamówienie — wyślij mi je jednym z tych sposobów:</b>
+    <b id="out-tytul">Twoje zamówienie — wyślij mi je jednym z tych sposobów:</b>
     <pre id="msg"></pre>
     <div class="row"><button class="btn" type="button" id="copy">Skopiuj tekst</button><a class="btn" id="mail" href="#">Wyślij e-mailem</a><a class="btn" id="msgr" href="#" target="_blank" rel="noopener">Napisz na Messengerze</a></div>
     <p class="contact" id="contact"></p>
@@ -279,7 +288,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   <div><h3>Kontakt</h3><p id="contact2"></p></div>
   <div>
     <details><summary>Regulamin w skrócie</summary><p>Każdy film robię indywidualnie na Twoje zamówienie. Zamówienie zaczyna się od akceptacji tekstu i płatności. Ponieważ film jest robiony według Twoich wskazówek, po jego wykonaniu nie przysługuje zwrot — przysługuje bezpłatna poprawka moich błędów. Reklamacje przyjmuję mailowo (zyczeniasuper@gmail.com) i odpowiadam w ciągu 14 dni. Sprzedawca: Witold Krawczyk, działalność nierejestrowana.</p></details>
-    <details><summary>Prywatność</summary><p>Zbieram tylko dane potrzebne do zrobienia filmu i kontaktu: imiona, okazję, kilka szczegółów i Twój kontakt. Nie przekazuję ich nikomu poza narzędziami, w których powstaje film. Po miesiącu od wykonania usuwam materiały, zostawiam tylko zapis sprzedaży wymagany przepisami.</p></details>
+    <details><summary>Prywatność</summary><p id="prywatnosc">Zbieram tylko dane potrzebne do zrobienia filmu i kontaktu: imiona, okazję, kilka szczegółów i Twój kontakt. Nie przekazuję ich nikomu poza narzędziami, w których powstaje film. Po miesiącu od wykonania usuwam materiały, zostawiam tylko zapis sprzedaży wymagany przepisami. Odwiedziny strony liczę zbiorczo, bez ciasteczek.</p></details>
   </div>
 </div></footer>
 
@@ -287,7 +296,9 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
 <script>
 {
   // Dane do uzupełnienia przed publikacją strony
-  const KONTAKT = { imie: "Witold Krawczyk", email: "zyczeniasuper@gmail.com", telefon: "", messenger: "61597068827929", facebook: "https://www.facebook.com/profile.php?id=61597068827929" };
+  const KONTAKT = { imie: "Witold Krawczyk", email: "zyczeniasuper@gmail.com", telefon: "", messenger: "61597068827929", facebook: "https://www.facebook.com/profile.php?id=61597068827929",
+    // klucz z web3forms.com (jest publiczny); pusty = klient sam wysyła tekst zamówienia
+    web3: "" };
 
   const pics = [
     ["kulig-3.jpg", "Kulig", "teledysk do piosenki"], ["koledn-7.jpg", "Kolędnicy", "teledysk do kolędy"],
@@ -307,6 +318,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   const termin = document.getElementById("termin");
   if (teraz < new Date(2026, 11, 23)) { termin.textContent = "🎄 Zamówienia na święta przyjmuję do 22 grudnia"; termin.hidden = false; }
   else if (teraz < new Date(2027, 0, 1)) { termin.textContent = "Na święta już nie zdążę — zamów życzenia noworoczne albo Laurkę na Dzień Babci"; termin.hidden = false; }
+  else if (teraz < new Date(2027, 0, 18)) { termin.textContent = "💛 Laurkę na Dzień Babci i Dziadka zamówisz do 17 stycznia"; termin.hidden = false; }
   // do świąt najpierw oferta świąteczna (przykłady i cennik), Laurka niżej; od 25.12 Laurka wraca na górę
   if (teraz < new Date(2026, 11, 25)) document.getElementById("jak").before(document.getElementById("dzien-babci"));
 
@@ -349,8 +361,17 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   document.getElementById("seller").textContent = "Sprzedawca: " + KONTAKT.imie + " (działalność nierejestrowana). Filmowe życzenia i piosenki z teledyskiem na zamówienie.";
 
   const f = document.getElementById("f");
-  f.addEventListener("submit", (e) => {
+  if (KONTAKT.web3) {
+    document.getElementById("wyslij").textContent = "Wyślij zamówienie";
+    document.getElementById("prywatnosc").append(" Zamówienie z formularza trafia na mój e-mail przez usługę Web3Forms.");
+  }
+  f.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const blad = document.getElementById("blad"), guzik = document.getElementById("wyslij"), kontakt = document.getElementById("me");
+    blad.hidden = true;
+    if (KONTAKT.web3 && !/@|\d{3}/.test(kontakt.value)) {
+      blad.textContent = "Wpisz telefon albo e-mail, żebym mógł odpisać."; blad.hidden = false; kontakt.focus(); return;
+    }
     const v = (id) => document.getElementById(id).value.trim();
     const text = [
       "Dzień dobry, chcę zamówić: " + v("prod"),
@@ -367,6 +388,26 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     msgr.href = KONTAKT.messenger ? "https://m.me/" + KONTAKT.messenger : "#";
     msgr.style.display = KONTAKT.messenger ? "" : "none";
     document.getElementById("contact").innerHTML = "Albo skopiuj tekst i wyślij na adres: " + contactLine() + ". Odpowiadam zwykle tego samego dnia.";
+    const wyslijSam = document.querySelector("#out .row"), tytul = document.getElementById("out-tytul");
+    wyslijSam.style.display = ""; tytul.textContent = "Twoje zamówienie — wyślij mi je jednym z tych sposobów:";
+    if (KONTAKT.web3) {
+      guzik.disabled = true; guzik.textContent = "Wysyłam…";
+      try {
+        const mejl = v("me").match(/[^\s,;<>]+@[^\s,;<>]+\.[^\s,;<>]+/);
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", signal: AbortSignal.timeout(15000),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: KONTAKT.web3, subject: "Zamówienie: " + v("prod"), from_name: "zyczeniazimieniem.pl", message: text,
+            ...(mejl ? { replyto: mejl[0] } : {}), botcheck: document.getElementById("botcheck").checked }) });
+        const d = await r.json();
+        if (!r.ok || !d.success) throw new Error("nie wysłano");
+        tytul.textContent = "Dziękuję, zamówienie dotarło ✓";
+        wyslijSam.style.display = "none";
+        document.getElementById("contact").innerHTML = "Odezwę się z tekstem do akceptacji. Płacisz dopiero, gdy będzie OK. Pytania: " + contactLine() + ".";
+      } catch {
+        tytul.textContent = "Nie udało się wysłać automatycznie — wyślij mi zamówienie jednym z tych sposobów:";
+      }
+      guzik.disabled = false; guzik.textContent = "Wyślij zamówienie";
+    }
     const out = document.getElementById("out"); out.style.display = "block"; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   document.getElementById("msgr").addEventListener("click", async (e) => {
