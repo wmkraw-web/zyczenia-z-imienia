@@ -147,6 +147,24 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   </div>
 </div></section>
 
+<section class="band" id="bajki" style="background:light-dark(#eef4fb,#141c29)"><div class="wrap">
+  <h2>Bajka z imieniem dziecka</h2>
+  <p style="margin:0 0 6px;color:var(--soft)">Twoje dziecko zostaje bohaterem własnej bajki. Podajesz imię, wiek, jak dziecko wygląda i co lubi — ja układam historię, rysuję obrazki i sprawdzam całość. Zdjęcia nie są potrzebne.</p>
+  <!-- PRÓBKI: przed publikacją wgrać film/bajka-wzor.mp4 + .jpg, film/bajka-wzor.mp3, img/bajka-ksiazeczka.webp -->
+  <div class="vids" id="bajka-probki">
+    <figure><video controls preload="none" playsinline poster="film/bajka-wzor.jpg" src="film/bajka-wzor.mp4"></video><figcaption>Bajka filmik <span>fragment · obrazki, lektor i muzyka</span></figcaption></figure>
+    <figure><img src="img/bajka-ksiazeczka.webp" alt="Rozłożona książeczka z bajką: obrazek i tekst na stronie" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover"><figcaption>Książeczka do druku <span>PDF w formacie A4 i A5</span><audio controls preload="none" src="film/bajka-wzor.mp3" style="width:100%;margin-top:10px" aria-label="Fragment bajki do słuchania"></audio><span>posłuchaj fragmentu bajki</span></figcaption></figure>
+  </div>
+  <div class="prices">
+    <div class="p"><h3>Bajka do słuchania</h3><div class="price">39 zł</div><ul><li>bajka na dobranoc, ok. 5 minut</li><li>dziecko jest bohaterem, imię dobrze odmienione</li><li>czyta ciepły głos lektora</li><li>plik MP3 — na telefon albo głośnik</li></ul><a class="btn" href="#zamow" data-prod="Bajka do słuchania (39 zł)">Wybieram</a></div>
+    <div class="p"><h3>Książeczka z bajką</h3><div class="price">49 zł</div><ul><li>ok. 8 rysowanych obrazków z tekstem</li><li>dziecko wygląda tak samo na każdym obrazku</li><li>plik PDF do druku w domu lub w punkcie ksero (A4 i A5)</li></ul><a class="btn" href="#zamow" data-prod="Książeczka z bajką (49 zł)">Wybieram</a></div>
+    <div class="p"><h3>Bajka filmik</h3><div class="price">79 zł</div><ul><li>obrazki z książeczki, lektor i muzyka</li><li>film poziomy — na telewizor, laptop i tablet</li><li>spokojne przejścia między obrazkami, bez animowania postaci</li></ul><a class="btn" href="#zamow" data-prod="Bajka filmik (79 zł)">Wybieram</a></div>
+    <div class="p hit"><span class="tag">Wszystkie trzy</span><h3>Komplet z bajką</h3><div class="price">99 zł</div><ul><li>filmik, książeczka PDF i nagranie MP3</li><li>jedna historia na trzy sposoby</li><li>osobno kosztowałyby 167 zł</li></ul><a class="btn" href="#zamow" data-prod="Komplet z bajką (99 zł)">Wybieram</a></div>
+    <div class="p"><span class="tag" style="background:#2f7d4f">Dla przedszkoli i szkół</span><h3>Bajka dla grupy</h3><div class="price">149 zł</div><ul><li>bohaterami są np. „Biedronki” — bez imion dzieci</li><li>filmik na rzutnik i książeczka PDF</li><li>kamishibai, karty do układania historyjki, karta pracy i dyplom</li><li>morał i pytania do rozmowy z dziećmi</li></ul><a class="btn" href="#zamow" data-prod="Bajka dla grupy (149 zł)">Wybieram</a></div>
+  </div>
+  <p class="extra">Wszystko dostajesz jako pliki — sam nie drukuję i nie wysyłam paczek. Najpierw przysyłam tekst bajki do akceptacji.</p>
+</div></section>
+
 <style>
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:22px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
@@ -211,14 +229,14 @@ textarea{min-height:110px;resize:vertical}
   <h2>Zamów</h2>
   <p style="margin:0;color:#ffe3e6">Wypełnij, ile wiesz — resztę dopytam. Nic jeszcze nie płacisz.</p>
   <form id="f" novalidate>
-    <label>Co zamawiasz<select id="prod"><option>Życzenia (29 zł)</option><option selected>Życzenia z lektorem (39 zł)</option><option>Życzenia z ruchomymi obrazkami (49 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option>Piosenka z teledyskiem (99 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option>Piosenka dla grupy (199 zł)</option></select></label>
+    <label>Co zamawiasz<select id="prod"><option>Życzenia (29 zł)</option><option selected>Życzenia z lektorem (39 zł)</option><option>Życzenia z ruchomymi obrazkami (49 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option>Piosenka z teledyskiem (99 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option>Piosenka dla grupy (199 zł)</option><option>Bajka do słuchania (39 zł)</option><option>Książeczka z bajką (49 zł)</option><option>Bajka filmik (79 zł)</option><option>Komplet z bajką (99 zł)</option><option>Bajka dla grupy (149 zł)</option></select></label>
     <div class="two">
-      <label>Okazja<select id="occ"><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Boże Narodzenie</option><option>Inna</option></select></label>
+      <label>Okazja<select id="occ"><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Boże Narodzenie</option><option>Bez okazji</option><option>Inna</option></select></label>
       <label>Na kiedy<input id="when" type="text" placeholder="np. 23 grudnia"></label>
     </div>
-    <label>Dla kogo <span class="hint">tak, jak ma być na ekranie, np. „Babciu i Dziadku”</span><input id="to" type="text" autocomplete="off"></label>
+    <label>Dla kogo <span class="hint" id="to-hint">tak, jak ma być na ekranie, np. „Babciu i Dziadku”</span><input id="to" type="text" autocomplete="off"></label>
     <label>Od kogo <span class="hint">podpis na końcu, np. „Ania, Tomek i dzieci”</span><input id="from" type="text" autocomplete="off"></label>
-    <label>Coś o tej osobie <span class="hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
+    <label>Coś o tej osobie <span class="hint" id="about-hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
     <label>Twoje imię i kontakt <span class="hint">telefon albo e-mail, żebym mógł odesłać tekst</span><input id="me" type="text" autocomplete="name"></label>
     <button class="btn gold" type="submit">Przygotuj zamówienie</button>
   </form>
@@ -246,6 +264,7 @@ details p{margin:8px 0 0;color:var(--soft)}
   <details><summary>Jestem nauczycielką — jak zamówić Laurkę od grupy?</summary><p>Wybierz „Laurka od całej grupy”, w polu „Od kogo” wpisz nazwę grupy (np. „Biedronki” albo „przedszkolaki z grupy Biedronki”) i napisz, którą piosenkę wybierasz: „Laurkę” (wersja z chłopcem albo z dziewczynką) czy „Babcie, Dziadkowie — kochamy Was!” (śpiewa cała grupa przedszkolaków). Imion dzieci nie potrzebuję. Jeśli chcecie, nagrajcie telefonem, jak dzieci razem wołają „Kochane Babcie i Kochani Dziadkowie!” — wstawię to zamiast lektora. Dostaniesz plik MP4 do puszczenia na uroczystości. Nagranie wykorzystuję tylko w Waszym filmie.</p></details>
   <details><summary>W jakim formacie dostanę film?</summary><p>Plik MP4. Życzenia są pionowe — idealne na telefon. Teledysk możesz dostać poziomo (na telewizor lub laptop) albo pionowo. Wyjątek: Laurka na Dzień Babci i Dziadka jest tylko pozioma — w pionie dziadkowie nie mieszczą się w kadrze; na telefonie wystarczy obrócić go bokiem. Wysyłam plik i link do pobrania w pełnej jakości, bo Messenger zmniejsza jakość.</p></details>
   <details><summary>Czy używacie sztucznej inteligencji?</summary><p>Tak — obrazki, muzyka i głos lektora powstają z pomocą AI. Tekst, wybór kadrów, montaż i sprawdzenie każdego szczegółu robię sam. Dzięki temu cena jest niska, a film i tak jest tylko Twój.</p></details>
+  <details><summary>Jak powstaje bajka z imieniem dziecka?</summary><p>Wybierasz bajkę w formularzu, podajesz imię, wiek, krótki opis wyglądu i to, co dziecko lubi. Odsyłam tekst bajki. Gdy go zaakceptujesz i zapłacisz, rysuję obrazki, nagrywam lektora i składam pliki — zwykle do 4 dni. Zdjęć nie potrzebuję, a postać w bajce jest rysowana według opisu, więc nie będzie wiernym portretem.</p></details>
   <details><summary>Czy muszę wysyłać zdjęcia?</summary><p>Nie. Postacie na filmach są rysowane. Zdjęć dzieci nie przyjmuję bez wyraźnej zgody rodziców.</p></details>
   <details><summary>Czy mogę wrzucić film na Facebooka?</summary><p>Tak, film jest Twój do prywatnego użytku: możesz go wysyłać bliskim i publikować na swoich profilach.</p></details>
 </div></section>
@@ -305,6 +324,17 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     const sel = document.getElementById("prod");
     for (const o of sel.options) if (o.text.startsWith(a.dataset.prod.split(" (")[0])) sel.value = o.value;
   });
+
+  // przy bajkach formularz podpowiada, co napisać o dziecku
+  const prod = document.getElementById("prod"), hTo = document.getElementById("to-hint"), hAb = document.getElementById("about-hint");
+  const zwykle = [hTo.textContent, hAb.textContent];
+  const podpowiedz = () => {
+    const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value);
+    hTo.textContent = grupa ? "nazwa grupy, np. „Biedronki” — bez imion dzieci" : bajka ? "imię i wiek dziecka, np. „Zosia, 5 lat”" : zwykle[0];
+    hAb.textContent = grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : zwykle[1];
+  };
+  prod.addEventListener("change", podpowiedz);
+  for (const a of document.querySelectorAll("[data-prod]")) a.addEventListener("click", podpowiedz);
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const contactLine = () => {
