@@ -1,6 +1,7 @@
 {
-  // Cloudflare: sama strona (pliki), bez programu po stronie serwera
+  // Cloudflare: strona to same pliki; filmy.js obsługuje tylko /film/* (odtwarzanie na iPhonie)
   "name": "zyczenia-z-imienia",
+  "main": "filmy.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/film/*"] }
 }
