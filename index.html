@@ -87,7 +87,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <ul class="ticks"><li>Najpierw tekst do akceptacji, potem film</li><li>Gotowe zwykle w 1–2 dni</li><li>Robi to człowiek, nie automat — każdy film sprawdzam sam</li></ul>
   </div>
   <div class="scene" aria-label="Przykład: film z życzeniami na telefonie i teledysk na telewizorze">
-    <div class="tv" style="background-image:url(img/koledn-7.jpg)"></div>
+    <div class="tv" style="background-image:url(img/pociag-1.jpg)"></div>
     <div class="phone" style="background-image:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.35)),url(img/kulig-3.jpg);background-position:42% center">
       <div class="snow" aria-hidden="true"></div>
       <div><div class="g">Szczęśliwego Nowego Roku!</div><div class="n">Ewo i Marku</div></div>
@@ -137,19 +137,17 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="ex-head"><div><h2>Tak to wygląda</h2><p style="margin:0;color:var(--soft)">Kadry z moich teledysków i bajek. Każdy film rysowany jest od nowa — pod Twoją okazję i Twoich bliskich.</p></div>
   <div class="arrows"><button type="button" id="prev" aria-label="Poprzedni">‹</button><button type="button" id="next" aria-label="Następny">›</button></div></div>
   <div class="strip" id="strip" tabindex="0"></div>
-  <h3 style="margin-top:26px">Przykładowe życzenia i teledyski na telefon</h3>
+  <h3 style="margin-top:26px" id="na-telefon">Przykładowe życzenia i teledyski na telefon</h3>
   <div class="wishes">
-    <figure><video controls preload="none" playsinline poster="film/wzor-akwarela-2.jpg" src="film/wzor-akwarela-2.mp4"></video><figcaption>Życzenia świąteczne z lektorem <span>styl: akwarela · 22 s · 39 zł</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/wzor-nowyrok-3d.jpg" src="film/wzor-nowyrok-3d.mp4"></video><figcaption>Życzenia noworoczne dla dziadków <span>styl: animacja 3D · 23 s · 39 zł</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/wzor-nowyrok-real.jpg" src="film/wzor-nowyrok-real.mp4"></video><figcaption>Życzenia noworoczne dla rodziców <span>styl: realistyczny · 19 s · 39 zł</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/koledniki-wzor.jpg" src="film/koledniki-wzor.mp4"></video><figcaption>Teledysk „Kolędnicy” na telefon <span>fragment 38 s · piosenka z teledyskiem od 99 zł</span></figcaption></figure>
+    <figure data-do="2027-01-07"><video controls preload="none" playsinline poster="film/wzor-nowyrok-3d.jpg" src="film/wzor-nowyrok-3d.mp4"></video><figcaption>Życzenia noworoczne dla dziadków <span>styl: animacja 3D · 23 s · 39 zł</span></figcaption></figure>
+    <figure data-do="2027-01-07"><video controls preload="none" playsinline poster="film/wzor-nowyrok-real.jpg" src="film/wzor-nowyrok-real.mp4"></video><figcaption>Życzenia noworoczne dla rodziców <span>styl: realistyczny · 19 s · 39 zł</span></figcaption></figure>
+    <figure data-do="2027-01-07"><video controls preload="none" playsinline poster="film/koledniki-wzor.jpg" src="film/koledniki-wzor.mp4"></video><figcaption>Teledysk „Kolędnicy” na telefon <span>fragment 38 s · piosenka z teledyskiem od 99 zł</span></figcaption></figure>
   </div>
   <h3 style="margin-top:26px">Posłuchaj fragmentów teledysków</h3>
   <div class="vids">
-    <figure><video controls preload="none" playsinline poster="film/jest-tu-miejsce.jpg" src="film/jest-tu-miejsce.mp4"></video><figcaption>„Jest tu miejsce” <span>fragment teledysku, 40 s</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/wracam-na-swieta.jpg" src="film/wracam-na-swieta.mp4"></video><figcaption>„Wracam na święta” <span>fragment teledysku, 42 s</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/pasterka.jpg" src="film/pasterka.mp4"></video><figcaption>„Pasterka” <span>fragment teledysku, wersja 1</span></figcaption></figure>
-    <figure><video controls preload="none" playsinline poster="film/pasterka-2.jpg" src="film/pasterka-2.mp4"></video><figcaption>„Pasterka” <span>fragment teledysku, wersja 2</span></figcaption></figure>
+    <figure><video controls preload="none" playsinline poster="film/rocznica.jpg" src="film/rocznica.mp4"></video><figcaption>„Zdrowie Janiny i Mariana!” — na rocznicę ślubu <span>piosenka o prawdziwej parze · fragment 50 s</span></figcaption></figure>
+    <figure><video controls preload="none" playsinline poster="film/kulig.jpg" src="film/kulig.mp4"></video><figcaption>„Kulig” — zimowa piosenka <span>fragment 39 s</span></figcaption></figure>
+    <figure><video controls preload="none" playsinline poster="film/pociag.jpg" src="film/pociag.mp4"></video><figcaption>„Pociąg karnawałowy” — dla przedszkoli <span>na bal karnawałowy · fragment 43 s</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -299,10 +297,10 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     web3: "5710c168-803b-4b89-91af-e9d949d953a4" };
 
   const pics = [
-    ["kulig-3.jpg", "Kulig", "teledysk do piosenki"], ["koledn-7.jpg", "Kolędnicy", "teledysk do kolędy"],
+    ["kulig-3.jpg", "Kulig", "teledysk do piosenki"], ["rocznica-1.jpg", "Janina i Marian", "piosenka na rocznicę ślubu"],
     ["calin-4.jpg", "Calineczka", "bajka dla przedszkolaków"], ["kulig-5.jpg", "Kulig", "zimowa przejażdżka"],
-    ["koledn-0.jpg", "Kolędnicy", "wieczór w wiosce"], ["calin-1.jpg", "Calineczka", "nad stawem"],
-    ["kulig-7.jpg", "Kulig", "przy ognisku"], ["koledn-6.jpg", "Kolędnicy", "z gwiazdą"], ["calin-5.jpg", "Calineczka", "wiosenny finał"]
+    ["pociag-1.jpg", "Pociąg karnawałowy", "piosenka dla przedszkoli"], ["calin-1.jpg", "Calineczka", "nad stawem"],
+    ["kulig-7.jpg", "Kulig", "przy ognisku"], ["rocznica-2.jpg", "Janina i Marian", "taniec na polanie"], ["calin-5.jpg", "Calineczka", "wiosenny finał"]
   ];
   const strip = document.getElementById("strip");
   strip.innerHTML = pics.map(([f, t, s]) => `<figure><img src="img/${f}" alt="${t} — ${s}" loading="lazy"><figcaption>${t}<span>${s}</span></figcaption></figure>`).join("");
@@ -319,6 +317,10 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   else if (teraz < new Date(2027, 0, 18)) { termin.textContent = "💛 Laurkę na Dzień Babci i Dziadka zamówisz do 17 stycznia"; termin.hidden = false; }
   // do świąt najpierw oferta świąteczna (przykłady i cennik), Laurka niżej; od 25.12 Laurka wraca na górę
   if (teraz < new Date(2026, 11, 25)) document.getElementById("jak").before(document.getElementById("dzien-babci"));
+
+  // próbki sezonowe znikają same od podanego dnia (data-do), razem z nagłówkiem, gdy nic nie zostanie
+  for (const el of document.querySelectorAll("[data-do]")) if (teraz >= new Date(el.dataset.do + "T00:00:00")) el.remove();
+  if (!document.querySelector(".wishes figure")) { document.querySelector(".wishes").remove(); document.getElementById("na-telefon").remove(); }
 
   // pasek „Zamów” na dole ekranu telefonu – znika przy formularzu
   const dol = document.getElementById("dol"), start = document.getElementById("start"), zamow = document.getElementById("zamow");
