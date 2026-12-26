@@ -1,7 +1,13 @@
 // Cloudflare: filmy i nagrania w kawałkach (206). Bez tego iPhone/Safari nie odtworzy wideo i nie da się przewijać.
-// Działa tylko dla /film/*, reszta strony idzie prosto z plików.
+// Działa dla /film/* i strony głównej (przeniesienie na www), reszta idzie prosto z plików.
 export default {
   async fetch(request, env) {
+    // Adres bez www zawsze przenosi na www (jeden adres dla Google i linków).
+    const url = new URL(request.url);
+    if (url.hostname === "zyczeniazimieniem.pl") {
+      url.hostname = "www.zyczeniazimieniem.pl"; url.protocol = "https:";
+      return Response.redirect(url.href, 301);
+    }
     const range = request.headers.get("Range");
     const h = new Headers(request.headers);
     h.delete("Range"); h.delete("If-Range");
