@@ -1,0 +1,6 @@
+{
+  // Cloudflare: sama strona (pliki), bez programu po stronie serwera
+  "name": "zyczenia-z-imienia",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
