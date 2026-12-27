@@ -113,6 +113,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .phone-demo{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 .phone-demo img{width:100%;height:auto;display:block}.phone-demo figcaption{color:var(--soft)}.phone-demo figcaption b{display:block;color:CanvasText;margin-bottom:4px}
 @media (max-width:700px){.phone-demo{grid-template-columns:1fr}}
+.kartki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:12px}
+.kartki a{display:grid;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;padding-bottom:12px}
+.kartki img{display:block;width:100%;height:auto;margin-bottom:10px}.kartki b,.kartki span{padding:0 14px}.kartki span{color:var(--soft);font-size:15px;text-decoration:underline}
+.kartki a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .vids figcaption{padding:10px 14px;font-weight:700}.vids figcaption span{display:block;font-weight:400;color:var(--soft);font-size:15px}
 </style>
 <section class="band" id="dzien-babci" style="background:light-dark(#fff7e6,#231d12)"><div class="wrap">
@@ -125,7 +129,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <figure><video controls preload="none" playsinline poster="film/babcie-dziadkowie-grupa.jpg" src="film/babcie-dziadkowie-grupa.mp4"></video><figcaption><b class="ruch tak">Animowane</b>„Babcie, Dziadkowie — kochamy Was!” — od całej grupy <span>fragment 1 min · druga piosenka do wyboru · 29 zł</span></figcaption></figure>
   </div>
   <figure class="phone-demo"><img src="img/laurka-na-telefonie.webp" width="1240" height="660" loading="lazy" alt="Ten sam kadr Laurki na telefonie: trzymanym pionowo film jest paskiem przez środek ekranu, po obróceniu telefonu bokiem wypełnia cały ekran"><figcaption><b>Tak Laurka wygląda na telefonie.</b> Teledysk jest poziomy, bo dziadkowie i wnuczek muszą zmieścić się razem w kadrze. Trzymany pionowo telefon pokaże go jako pasek przez środek ekranu — wystarczy obrócić telefon bokiem i film wypełni cały ekran. Najpiękniej wygląda na telewizorze.</figcaption></figure>
+  <h3 style="margin-top:30px" id="kartka">Nowość: kartka, którą się otwiera</h3>
+  <p style="margin:0 0 6px;color:var(--soft)">Otwierasz ją na telefonie albo komputerze jak prawdziwą laurkę. W środku są Wasze imiona i życzenia, gra fragment piosenki „Laurka”. Jest osobna wersja dla babci, dla dziadka i dla obojga. Może być też dla prababci, cioci albo przyszywanego dziadka — napisz tylko, dla kogo.</p>
+  <div class="kartki">
+    <a href="kartka/#babcia" target="_blank" rel="noopener"><img src="kartka/babcia-okladka.webp" width="900" height="621" loading="lazy" alt="Okładka kartki: narysowana kredkami babcia"><b>Dla babci</b><span>otwórz wzór</span></a>
+    <a href="kartka/#dziadek" target="_blank" rel="noopener"><img src="kartka/dziadek-okladka.webp" width="900" height="621" loading="lazy" alt="Okładka kartki: narysowany kredkami dziadek"><b>Dla dziadka</b><span>otwórz wzór</span></a>
+    <a href="kartka/#oboje" target="_blank" rel="noopener"><img src="kartka/oboje-okladka.webp" width="900" height="621" loading="lazy" alt="Okładka kartki: narysowani kredkami babcia i dziadek"><b>Dla babci i dziadka</b><span>otwórz wzór</span></a>
+  </div>
   <div class="prices" style="margin-top:18px">
+    <div class="p"><span class="tag" style="background:#2f7d4f">Nowość</span><h3>Kartka do otwierania</h3><div class="price">29 zł</div><ul><li>dla babci, dla dziadka albo dla obojga</li><li>Wasze imiona, życzenia i podpis w środku</li><li>gra fragment piosenki „Laurka” (ok. 20 s)</li><li>dostajesz link do wysłania na Messengerze, WhatsAppie albo SMS-em</li></ul><a class="btn" href="#zamow" data-prod="Kartka do otwierania (29 zł)">Wybieram</a></div>
     <div class="p"><h3>Laurka z imionami</h3><div class="price">49 zł</div><b class="ruch tak">Animowane</b><ul><li>cały teledysk „Laurka” (ok. 1 min 40 s)</li><li>imiona dziadków na początku, podpis wnuka na końcu</li><li>do wyboru: lektor czyta imiona albo sam napis</li><li>film poziomy — na telewizor, laptop i telefon obrócony bokiem</li></ul><a class="btn" href="#zamow" data-prod="Laurka z imionami (49 zł)">Wybieram</a></div>
     <div class="p hit"><span class="tag">Najbardziej wzruszająca</span><h3>Laurka z głosem wnuczka</h3><div class="price">69 zł</div><b class="ruch tak">Animowane</b><ul><li>wszystko z wersji z imionami</li><li>zamiast lektora — prawdziwy głos Waszego dziecka</li><li>nagrajcie telefonem jedno–dwa zdania, np. „Kochana Babciu Zosiu i Dziadku Janku!”</li><li>szumy i cisza wycinane, muzyka ścisza się pod głosem</li></ul><a class="btn" href="#zamow" data-prod="Laurka z głosem wnuczka (69 zł)">Wybieram</a></div>
     <div class="p"><span class="tag" style="background:#2f7d4f">Dla przedszkoli i szkół</span><h3>Laurka od całej grupy</h3><div class="price">29 zł</div><b class="ruch tak">Animowane</b><ul><li>cały teledysk do puszczenia na uroczystości (rzutnik, telewizor) — do wyboru „Laurka” albo „Babcie, Dziadkowie — kochamy Was!”</li><li>na początku „Kochane Babcie i Kochani Dziadkowie!”, na końcu podpis grupy, np. „Biedronki”</li><li>lektor albo Wasze dzieci chórem — nagrajcie telefonem jedno zdanie</li><li>bez imion dzieci, wystarczy nazwa grupy</li></ul><a class="btn" href="#zamow" data-prod="Laurka od całej grupy (29 zł)">Wybieram</a></div>
@@ -239,7 +251,7 @@ textarea{min-height:110px;resize:vertical}
   <h2>Zamów</h2>
   <p style="margin:0;color:#ffe3e6">Wypełnij, ile wiesz — resztę dopytam. Nic jeszcze nie płacisz.</p>
   <form id="f" novalidate>
-    <label>Co zamawiasz<select id="prod"><option value="Życzenia (29 zł)">Życzenia, obrazki nieruchome (29 zł)</option><option value="Życzenia z lektorem (39 zł)" selected>Życzenia z lektorem, obrazki nieruchome (39 zł)</option><option>Życzenia animowane z lektorem (49 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option value="Piosenka z teledyskiem (99 zł)">Piosenka z teledyskiem, obrazki nieruchome (99 zł)</option><option>Piosenka z animowanym teledyskiem (149 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option value="Piosenka dla grupy (199 zł)">Piosenka dla grupy, obrazki nieruchome (199 zł)</option><option>Piosenka dla grupy z animowanym teledyskiem (249 zł)</option><option>Bajka do słuchania (39 zł)</option><option>Książeczka z bajką (49 zł)</option><option>Bajka filmik (79 zł)</option><option>Komplet z bajką (99 zł)</option><option>Bajka dla grupy (149 zł)</option></select></label>
+    <label>Co zamawiasz<select id="prod"><option value="Życzenia (29 zł)">Życzenia, obrazki nieruchome (29 zł)</option><option value="Życzenia z lektorem (39 zł)" selected>Życzenia z lektorem, obrazki nieruchome (39 zł)</option><option>Życzenia animowane z lektorem (49 zł)</option><option>Kartka do otwierania (29 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option value="Piosenka z teledyskiem (99 zł)">Piosenka z teledyskiem, obrazki nieruchome (99 zł)</option><option>Piosenka z animowanym teledyskiem (149 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option value="Piosenka dla grupy (199 zł)">Piosenka dla grupy, obrazki nieruchome (199 zł)</option><option>Piosenka dla grupy z animowanym teledyskiem (249 zł)</option><option>Bajka do słuchania (39 zł)</option><option>Książeczka z bajką (49 zł)</option><option>Bajka filmik (79 zł)</option><option>Komplet z bajką (99 zł)</option><option>Bajka dla grupy (149 zł)</option></select></label>
     <div class="two">
       <label>Okazja<select id="occ"><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Boże Narodzenie</option><option>Bez okazji</option><option>Inna</option></select></label>
       <label>Na kiedy<input id="when" type="text" placeholder="np. 23 grudnia"></label>
@@ -291,7 +303,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   <div><h3>Kontakt</h3><p id="contact2"></p></div>
   <div>
     <details><summary>Regulamin w skrócie</summary><p>Każdy film robię indywidualnie na Twoje zamówienie. Zamówienie zaczyna się od akceptacji tekstu i płatności. Ponieważ film jest robiony według Twoich wskazówek, po jego wykonaniu nie przysługuje zwrot — przysługuje bezpłatna poprawka moich błędów. Reklamacje przyjmuję mailowo (zyczeniasuper@gmail.com) i odpowiadam w ciągu 14 dni. Sprzedawca: Witold Krawczyk, działalność nierejestrowana.</p></details>
-    <details><summary>Prywatność</summary><p id="prywatnosc">Zbieram tylko dane potrzebne do zrobienia filmu i kontaktu: imiona, okazję, kilka szczegółów i Twój kontakt. Nie przekazuję ich nikomu poza narzędziami, w których powstaje film. Po miesiącu od wykonania usuwam materiały, zostawiam tylko zapis sprzedaży wymagany przepisami. Odwiedziny strony liczę zbiorczo, bez ciasteczek.</p></details>
+    <details><summary>Prywatność</summary><p id="prywatnosc">Zbieram tylko dane potrzebne do zrobienia filmu i kontaktu: imiona, okazję, kilka szczegółów i Twój kontakt. Nie przekazuję ich nikomu poza narzędziami, w których powstaje film. Po miesiącu od wykonania usuwam materiały, zostawiam tylko zapis sprzedaży wymagany przepisami. W kartce do otwierania imiona i życzenia są zapisane w samym linku, który dostajesz — nie ma ich w plikach strony. Odwiedziny strony liczę zbiorczo, bez ciasteczek.</p></details>
   </div>
 </div></footer>
 
@@ -348,9 +360,9 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   const prod = document.getElementById("prod"), hTo = document.getElementById("to-hint"), hAb = document.getElementById("about-hint");
   const zwykle = [hTo.textContent, hAb.textContent];
   const podpowiedz = () => {
-    const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value);
+    const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value), kartka = prod.value.startsWith("Kartka");
     hTo.textContent = grupa ? "nazwa grupy, np. „Biedronki” — bez imion dzieci" : bajka ? "imię i wiek dziecka, np. „Zosia, 5 lat”" : zwykle[0];
-    hAb.textContent = grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : zwykle[1];
+    hAb.textContent = grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : kartka ? "za co chcesz podziękować, np. „za pierogi i bajki przed snem”, albo gotowe życzenia do wpisania" : zwykle[1];
   };
   prod.addEventListener("change", podpowiedz);
   for (const a of document.querySelectorAll("[data-prod]")) a.addEventListener("click", podpowiedz);
