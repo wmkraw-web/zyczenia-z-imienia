@@ -3,7 +3,12 @@
 @font-face{font-family:P;src:url(mali-ext.woff2);unicode-range:U+0100-02AF}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#2d6a6f;color:#3b2a20;font-family:P,"Comic Sans MS",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px 14px;overflow:hidden}
 .scena{position:relative;z-index:1;perspective:2200px;--w:min(420px,88vw,calc((100dvh - 120px)*.7));width:var(--w);height:calc(var(--w)/.7);font-size:calc(var(--w)/21.5);transition:transform 1.3s}
-.k{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.k{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.45,.05,.3,1)}
+.zad{position:absolute;inset:0;transform:rotateY(180deg) translateZ(2px);backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden;background:#fffefa;border-radius:12px 3px 3px 12px;box-shadow:0 14px 34px #0f2f3277;padding:1.2em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;text-align:center}
+.zad figure{margin:0;background:#fff;padding:.6em .6em 1.5em;box-shadow:0 3px 12px #0f2f3255;transform:rotate(-2deg);max-width:100%}
+.zad figure img{display:block;max-width:min(100%,17.5em);max-height:18.5em;width:auto;height:auto}
+.zad p{margin:0;font-size:1.7em;line-height:1.15;color:#b3283b;white-space:pre-line;overflow-wrap:anywhere;max-width:100%}
+.ob .zad{visibility:visible}.ob .k{transform:rotateY(-180deg)}
 .str,.okl,.okl>*{position:absolute;inset:0;width:100%;height:100%}
 .str{background:#fffdf4;border-radius:3px 12px 12px 3px;box-shadow:0 14px 34px #0f2f3277;padding:1em;display:flex;flex-direction:column;text-align:center}
 .str>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.4em}
@@ -17,32 +22,49 @@
 .tyl{transform:rotateY(180deg);border-radius:12px 3px 3px 12px;justify-content:center;gap:1em;padding:1em;text-align:center;font-size:1.35em;color:#2a5c9c}.tyl img{width:100%;border-radius:.3em}
 .okl:focus-visible .prz{outline:4px solid #fff;outline-offset:4px}
 .open .okl{transform:rotateY(-180deg)}.open .okl{pointer-events:none}
-.bt{position:relative;z-index:1;display:flex;gap:10px;visibility:hidden}.open .bt{visibility:visible}.bt button{font:18px P,cursive;border:0;border-radius:24px;padding:10px 20px;background:#ffd257;color:#3b2a20;cursor:pointer}.bt button+button{background:#fffdf4}
-.w{position:fixed;right:12px;top:10px;color:#fff;font-size:17px;letter-spacing:.06em;background:#0004;border-radius:16px;padding:4px 14px}
-@media(min-width:900px){.open .scena{transform:translateX(50%)}}
+.bt{position:relative;z-index:1;display:flex;gap:10px;visibility:hidden}.gra .bt{visibility:visible}.bt button{font:18px P,cursive;border:0;border-radius:24px;padding:10px 20px;background:#ffd257;color:#3b2a20;cursor:pointer}.bt button.b{background:#fffdf4}.bt button{white-space:nowrap}.bt [hidden]{display:none}.bt #n.puls{animation:p 1s infinite alternate}@media(max-width:345px){.bt button{font-size:14px!important;padding:10px 12px!important}}@media(max-width:400px){.bt{gap:8px}.bt button{font-size:17px;padding:10px 15px}}
+.w{position:fixed;z-index:2;right:12px;top:10px;color:#fff;font-size:17px;letter-spacing:.06em;background:#0004;border-radius:16px;padding:4px 14px}
+.open.dwie .scena{transform:translateX(50%)}.open.lewa:not(.dwie) .scena{transform:translateX(100%)}
 .h{position:fixed;z-index:0;bottom:-50px;font-size:30px;pointer-events:none;animation:u 6s linear forwards}@keyframes u{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.okl,.scena{transition:none}.prz i{animation:none}.h{display:none}}</style></head><body>
-<div class="w" id="w">WZÓR</div><div class="scena"><div class="k"><div class="str"><img id="i1" alt=""><p class="dla" id="dla"></p><p class="tx" id="tx"></p><p class="od" id="od"></p><div class="sp" id="sp">♪</div></div>
+@media(prefers-reduced-motion:reduce){.okl,.scena,.k{transition:none}.bt #n.puls{animation:none}.prz i{animation:none}.h{display:none}}</style></head><body>
+<div class="w" id="w">WZÓR</div><div class="scena"><div class="k"><div class="str"><img id="i1" alt=""><p class="dla" id="dla"></p><p class="tx" id="tx"></p><p class="od" id="od"></p><div class="sp" id="sp">♪</div></div><div class="zad" id="zad"><figure><img id="i3" alt=""></figure><p id="zt"></p></div>
 <button class="okl" id="o" aria-label="Otwórz laurkę"><span class="prz"><b id="ok"></b><img id="i0" alt=""><i>Otwórz laurkę</i></span><span class="tyl"><img id="i2" alt=""><span id="ty"></span></span></button></div></div>
-<div class="bt"><button id="g">Zatrzymaj</button><button id="z">Zamknij laurkę</button></div><audio id="a" preload="auto"></audio><script>
+<div class="bt"><button id="p" class="b" aria-label="Poprzednia strona">‹</button><button id="g" class="b">Zatrzymaj</button><button id="n">Dalej ›</button></div><audio id="a" preload="auto"></audio><script>
 const $=i=>document.getElementById(i),a=$('a'),B=document.body,o=$('o');let s;
 const W={
-babcia:{ok:'Dla Babci',ty:'Najlepsze miejsce na świecie?\nU Babci!',au:'jedna-osoba',alt:'Wnuczek pokazuje babci swój rysunek',dla:'Kochana Babciu Zosiu!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
-dziadek:{ok:'Dla Dziadka',ty:'Najlepsze miejsce na świecie?\nU Dziadka!',au:'jedna-osoba',alt:'Dziadek przytula wnuczka',dla:'Kochany Dziadku Janku!',tx:'Dziękuję za sanki, za wspólne majsterkowanie i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
-oboje:{ok:'Dla Babci\ni Dziadka',ty:'Najlepsze miejsce na świecie?\nU Babci i Dziadka!',au:'dla-was',alt:'Chłopiec pokazuje narysowaną laurkę',dla:'Kochana Babciu Zosiu,\nkochany Dziadku Janku!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze macie dla mnie czas. Kocham Was do Księżyca i z powrotem!',od:'Wasz Staś'}};
+babcia:{ok:'Dla Babci',ty:'Najlepsze miejsce na świecie?\nU Babci!',z:'zdjecie-wzor.webp',zt:'Kocham Cię, Babciu!',au:'jedna-osoba',alt:'Wnuczek pokazuje babci swój rysunek',dla:'Kochana Babciu Zosiu!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
+dziadek:{ok:'Dla Dziadka',ty:'Najlepsze miejsce na świecie?\nU Dziadka!',z:'zdjecie-wzor.webp',zt:'Kocham Cię, Dziadku!',au:'jedna-osoba',alt:'Dziadek przytula wnuczka',dla:'Kochany Dziadku Janku!',tx:'Dziękuję za sanki, za wspólne majsterkowanie i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
+oboje:{ok:'Dla Babci\ni Dziadka',ty:'Najlepsze miejsce na świecie?\nU Babci i Dziadka!',z:'zdjecie-wzor.webp',zt:'Kocham Was!',au:'dla-was',alt:'Chłopiec pokazuje narysowaną laurkę',dla:'Kochana Babciu Zosiu,\nkochany Dziadku Janku!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze macie dla mnie czas. Kocham Was do Księżyca i z powrotem!',od:'Wasz Staś'}};
 const T={'jedna-osoba':[[.4,4.9,'Narysowałem słońce i kwiaty,'],[4.9,10.9,'serce czerwone, domek w kwadraty.'],[11.4,17.5,'Może krzywo, może trochę za mało,'],[17.6,22.8,'ale serce całe tu się schowało.']],
 'dla-was':[[.6,6.5,'Może krzywo, może trochę za mało,'],[6.7,11.9,'ale serce całe tu się schowało.'],[12.2,17.3,'Niech ta mała kartka zawsze przy Was będzie,'],[17.6,23.9,'bo ja kocham Was najmocniej na świecie – i wszędzie!']]};
 // Adres: #babcia, #dziadek, #oboje = wzór. Kartka klienta: #k=... (treść jest tylko w linku, nie trafia na serwer)
-let k='babcia',d={};const H=location.hash.slice(1);
-if(W[H])k=H;else if(H.startsWith('k=')){try{const q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(H.slice(2).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(W[q.w]){k=q.w;for(const x of['ok','ty','dla','tx','od'])if(typeof q[x]==='string')d[x]=q[x].slice(0,x==='tx'?260:90);$('w').remove()}}catch(e){}}
+let k='babcia',d={},zk='';const H=location.hash.slice(1);
+if(W[H])k=H;else if(H.startsWith('k=')){try{const q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(H.slice(2).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(W[q.w]){k=q.w;if(/^[\w-]{22}\.[\w-]{22}$/.test(q.z))zk=q.z;for(const x of['ok','ty','dla','tx','od','zt'])if(typeof q[x]==='string')d[x]=q[x].slice(0,x==='tx'?260:90);$('w').remove()}}catch(e){}}
+if(!$('w')){d.z=zk;d.zt=zk&&d.zt||''}
 const V={...W[k],...d},L=T[V.au];for(const x of['ok','ty','dla','tx','od'])$(x).textContent=V[x];
 $('i0').src=k+'-okladka.webp';$('i1').src=k+'-1.webp';$('i1').alt=V.alt;$('i2').src=k+'-2.webp';a.src=V.au+'.mp3';
+if(V.z){if(!zk)$('i3').src=V.z;$('i3').alt='Zdjęcie';$('zt').textContent=V.zt;$('zt').hidden=!V.zt}else $('zad').remove();
 if(V.tx.length>170)$('tx').style.fontSize='.88em';addEventListener('hashchange',()=>location.reload());
-function lab(){$('g').textContent=!a.paused&&!a.ended?'Zatrzymaj':a.ended||a.currentTime<.1?'Zagraj jeszcze raz':'Graj dalej'}
+function lab(){$('g').textContent=!a.paused&&!a.ended?'Zatrzymaj':a.ended||a.currentTime<.1?'Od nowa':'Graj dalej';if(a.ended&&V.z&&st==2)$('n').classList.add('puls')}
 ['play','pause','ended'].forEach(e=>a.addEventListener(e,lab));
 a.ontimeupdate=()=>{const l=L.find(l=>a.currentTime>=l[0]-.2&&a.currentTime<l[1]);$('sp').textContent=l?l[2]:'♪'};
 function heart(){if(document.hidden)return;const h=document.createElement('div');h.className='h';h.textContent='❤';h.style.left=Math.random()*94+'vw';h.style.color=['#ff8a8a','#ffd257','#ffb3c7'][Math.random()*3|0];B.append(h);setTimeout(()=>h.remove(),6000)}
-o.onclick=()=>{B.classList.add('open');o.tabIndex=-1;a.play().catch(lab);s=setInterval(heart,500);setTimeout(()=>clearInterval(s),24000)};
+// Strony: 0 okładka, 1 lewa, 2 życzenia, 3 tył ze zdjęciem. Gdy obie środkowe mieszczą się obok siebie (dwie), strona 1 jest pomijana.
+let st=0,auto;const C=B.classList,dwie=()=>C.contains('dwie');
+function miara(){const w=document.querySelector('.scena').offsetWidth;C.toggle('dwie',innerWidth>=2*w+24);if(dwie()&&st==1)idz(2);else if(st)idz(st)}
+function idz(x){clearTimeout(auto);st=x;C.toggle('open',x==1||x==2);C.toggle('lewa',x==1);C.toggle('ob',x==3);C.toggle('gra',x>0);
+o.tabIndex=x?-1:0;o.disabled=x>0;$('n').classList.remove('puls');$('n').textContent=x==1?'Życzenia ›':x==2&&V.z?'Obróć kartkę ›':'Zamknij';$('p').setAttribute('aria-label',x==1||x==2&&dwie()?'Wróć do okładki':'Poprzednia strona')}
+function zamknij(){a.pause();a.currentTime=0;clearInterval(s);idz(0);o.focus()}
+o.onclick=()=>{a.play().catch(lab);clearInterval(s);s=setInterval(heart,500);setTimeout(()=>clearInterval(s),24000);if(dwie())idz(2);else{idz(1);auto=setTimeout(()=>idz(2),4500)}};
 $('g').onclick=()=>a.paused?a.play():a.pause();
-$('z').onclick=()=>{a.pause();a.currentTime=0;clearInterval(s);B.classList.remove('open');o.tabIndex=0;o.focus()};
+$('n').onclick=()=>st==1?idz(2):st==2&&V.z?idz(3):zamknij();
+$('p').onclick=()=>st==3?idz(2):st==2&&!dwie()?idz(1):zamknij();
+let tx0;addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const m=e.changedTouches[0].clientX-tx0;if(!st||Math.abs(m)<60)return;if(m<0){if(st==1)idz(2);else if(st==2&&V.z)idz(3)}else if(st==3)idz(2);else if(st==2&&!dwie())idz(1)},{passive:true});
+addEventListener('resize',miara);miara();
+// Zdjęcie klienta: pobranie zaszyfrowanego pliku i odszyfrowanie kluczem z linku. Gdy już wygasło, kartka działa bez czwartej strony.
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+if(zk)(async()=>{const[i,kl]=zk.split('.');let r;for(let p=0;p<3;p++){try{r=await fetch('../zdjecie/'+i);if(r.ok||r.status==404)break}catch(e){}await new Promise(w=>setTimeout(w,1500))}
+const x=new Uint8Array(await r.arrayBuffer());if(!r.ok)throw 0;const key=await crypto.subtle.importKey('raw',b64(kl),'AES-GCM',false,['decrypt']);
+const j=await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(0,12)},key,x.slice(12));$('i3').src=URL.createObjectURL(new Blob([j],{type:'image/jpeg'}))})().catch(()=>{V.z='';if($('zad'))$('zad').remove();if(st)idz(st==3?2:st)});
 </script></body></html>

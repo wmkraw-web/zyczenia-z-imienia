@@ -1,5 +1,41 @@
 // Cloudflare: filmy i nagrania w kawałkach (206). Bez tego iPhone/Safari nie odtworzy wideo i nie da się przewijać.
 // Działa dla /film/* i strony głównej (przeniesienie na www), reszta idzie prosto z plików.
+
+// Zaszyfrowane zdjęcia do kartek (/zdjecie/*). Kreator szyfruje zdjęcie, zanim je wyśle; klucz jest tylko w linku kartki,
+// więc tu leżą nieczytelne dane. Znikają same po 60 dniach. Dodawanie i usuwanie tylko z hasłem (sekret KREATOR_HASLO).
+const DNI = 60, MAKS = 2 * 1024 * 1024;
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
+const odp = (status, dane) => new Response(JSON.stringify(dane), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+const skrot = async (t) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+async function hasloOk(request, env) {
+  const [a, b] = await Promise.all([skrot(request.headers.get("Authorization") || ""), skrot("Bearer " + encodeURIComponent(env.KREATOR_HASLO))]);
+  let r = 0; for (let i = 0; i < a.length; i++) r |= a[i] ^ b[i];
+  return r === 0;
+}
+async function zdjecie(request, env, id) {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (!env.ZDJECIA) return odp(503, { blad: "schowek wyłączony" });
+  const dobreId = /^[\w-]{22}$/.test(id);
+  if (request.method === "GET") {
+    const dane = dobreId && await env.ZDJECIA.get(id, "arrayBuffer");
+    return dane ? new Response(dane, { headers: { ...CORS, "Content-Type": "application/octet-stream" } }) : odp(404, { blad: "brak zdjęcia" });
+  }
+  if (request.method !== "POST" && request.method !== "DELETE") return odp(405, { blad: "zła metoda" });
+  if (!env.KREATOR_HASLO || env.KREATOR_HASLO.length < 16) return odp(503, { blad: "brak hasła" });
+  if (!await hasloOk(request, env)) return odp(401, { blad: "złe hasło" });
+  if (request.method === "DELETE") {
+    if (!dobreId) return odp(400, { blad: "zły adres" });
+    await env.ZDJECIA.delete(id); return odp(200, { ok: true });
+  }
+  if (id) return odp(400, { blad: "zły adres" });
+  if (Number(request.headers.get("Content-Length")) > MAKS) return odp(413, { blad: "za duże" });
+  const dane = await request.arrayBuffer();
+  if (dane.byteLength < 29 || dane.byteLength > MAKS) return odp(413, { blad: "zły rozmiar" });
+  const nowe = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  await env.ZDJECIA.put(nowe, dane, { expirationTtl: DNI * 86400 });
+  return odp(200, { id: nowe, dni: DNI });
+}
+
 export default {
   async fetch(request, env) {
     // Adres bez www zawsze przenosi na www (jeden adres dla Google i linków).
@@ -8,6 +44,7 @@ export default {
       url.hostname = "www.zyczeniazimieniem.pl"; url.protocol = "https:";
       return Response.redirect(url.href, 301);
     }
+    if (url.pathname.startsWith("/zdjecie/")) return zdjecie(request, env, url.pathname.slice(9));
     const range = request.headers.get("Range");
     const h = new Headers(request.headers);
     h.delete("Range"); h.delete("If-Range");
