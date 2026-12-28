@@ -253,7 +253,7 @@ textarea{min-height:110px;resize:vertical}
   <h2>Zamów</h2>
   <p style="margin:0;color:#ffe3e6">Wypełnij, ile wiesz — resztę dopytam. Nic jeszcze nie płacisz.</p>
   <form id="f" novalidate>
-    <label>Co zamawiasz<select id="prod"><option value="Życzenia (29 zł)">Życzenia, obrazki nieruchome (29 zł)</option><option value="Życzenia z lektorem (39 zł)" selected>Życzenia z lektorem, obrazki nieruchome (39 zł)</option><option>Życzenia animowane z lektorem (49 zł)</option><option>Ożywiony rysunek (79 zł)</option><option>Kartka do otwierania ze zdjęciem (39 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option value="Piosenka z teledyskiem (99 zł)">Piosenka z teledyskiem, obrazki nieruchome (99 zł)</option><option>Piosenka z animowanym teledyskiem (149 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option value="Piosenka dla grupy (199 zł)">Piosenka dla grupy, obrazki nieruchome (199 zł)</option><option>Piosenka dla grupy z animowanym teledyskiem (249 zł)</option><option>Bajka do słuchania (39 zł)</option><option>Książeczka z bajką (49 zł)</option><option>Bajka filmik (79 zł)</option><option>Komplet z bajką (99 zł)</option><option>Bajka dla grupy (149 zł)</option></select></label>
+    <label>Co zamawiasz<select id="prod"><option value="Życzenia (29 zł)">Życzenia, obrazki nieruchome (29 zł)</option><option value="Życzenia z lektorem (39 zł)" selected>Życzenia z lektorem, obrazki nieruchome (39 zł)</option><option>Życzenia animowane z lektorem (49 zł)</option><option>Ożywiony rysunek (79 zł)</option><option>Ożywione rysunki całej grupy (99 zł)</option><option>Kartka do otwierania ze zdjęciem (39 zł)</option><option>Laurka z imionami (49 zł)</option><option>Laurka z głosem wnuczka (69 zł)</option><option>Laurka od całej grupy (29 zł)</option><option value="Piosenka z teledyskiem (99 zł)">Piosenka z teledyskiem, obrazki nieruchome (99 zł)</option><option>Piosenka z animowanym teledyskiem (149 zł)</option><option>Sama piosenka MP3 (59 zł)</option><option value="Piosenka dla grupy (199 zł)">Piosenka dla grupy, obrazki nieruchome (199 zł)</option><option>Piosenka dla grupy z animowanym teledyskiem (249 zł)</option><option>Bajka do słuchania (39 zł)</option><option>Książeczka z bajką (49 zł)</option><option>Bajka filmik (79 zł)</option><option>Komplet z bajką (99 zł)</option><option>Bajka dla grupy (149 zł)</option></select></label>
     <div class="two">
       <label>Okazja<select id="occ"><option>Nowy Rok</option><option>Dzień Babci i Dziadka</option><option>Urodziny</option><option>Imieniny</option><option>Rocznica</option><option>Walentynki</option><option>Dzień Matki / Ojca</option><option>Zakończenie roku w przedszkolu</option><option>Boże Narodzenie</option><option>Bez okazji</option><option>Inna</option></select></label>
       <label>Na kiedy<input id="when" type="text" placeholder="np. 23 grudnia"></label>
@@ -364,13 +364,14 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   const zwykle = [hTo.textContent, hAb.textContent];
   const zeZdjeciem = () => prod.value.includes("ze zdjęciem");
   const podpowiedz = () => {
-    const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value), kartka = prod.value.startsWith("Kartka"), rys = prod.value.startsWith("Ożywiony");
+    const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value), kartka = prod.value.startsWith("Kartka"), rys = prod.value.startsWith("Ożywiony"), rysGr = prod.value.startsWith("Ożywione");
     document.getElementById("zdj").hidden = !zeZdjeciem();
     hTo.textContent = grupa ? "nazwa grupy, np. „Biedronki” — bez imion dzieci" : bajka ? "imię i wiek dziecka, np. „Zosia, 5 lat”" : zwykle[0];
-    hAb.textContent = grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : rys ? "kto jest na rysunku i podpis dziecka na obrazek. Zdjęcie rysunku wyślesz, gdy odpiszę" : kartka ? "za co chcesz podziękować, np. „za pierogi i bajki przed snem”, albo gotowe życzenia do wpisania" : zwykle[1];
+    hAb.textContent = rysGr ? "ile będzie rysunków i jak podpisać grupę na filmie. Zdjęcia prac wyślesz, gdy odpiszę" : grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : rys ? "kto jest na rysunku i podpis dziecka na obrazek. Zdjęcie rysunku wyślesz, gdy odpiszę" : kartka ? "za co chcesz podziękować, np. „za pierogi i bajki przed snem”, albo gotowe życzenia do wpisania" : zwykle[1];
   };
   prod.addEventListener("change", podpowiedz);
-  if (new URLSearchParams(location.search).get("co") === "rysunek") { prod.value = "Ożywiony rysunek (79 zł)"; podpowiedz(); }
+  const co = { "rysunek": "Ożywiony rysunek (79 zł)", "rysunek-grupa": "Ożywione rysunki całej grupy (99 zł)" }[new URLSearchParams(location.search).get("co")];
+  if (co) { prod.value = co; podpowiedz(); }
   for (const a of document.querySelectorAll("[data-prod]")) a.addEventListener("click", podpowiedz);
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
