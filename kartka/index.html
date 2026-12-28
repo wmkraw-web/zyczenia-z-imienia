@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laurka dla Ciebie</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><style>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laurka dla Ciebie</title><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:title" content="Masz laurkę! 💛"><meta property="og:description" content="Dotknij, żeby ją otworzyć. Włącz dźwięk."><meta property="og:image" content="https://www.zyczeniazimieniem.pl/kartka/podglad.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="no-referrer"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><style>
 @font-face{font-family:P;src:url(mali.woff2);unicode-range:U+0000-00FF,U+2013-201E}
 @font-face{font-family:P;src:url(mali-ext.woff2);unicode-range:U+0100-02AF}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#2d6a6f;color:#3b2a20;font-family:P,"Comic Sans MS",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px 14px;overflow:hidden}
@@ -8,7 +8,7 @@
 .zad figure{margin:0;background:#fff;padding:.6em .6em 1.5em;box-shadow:0 3px 12px #0f2f3255;transform:rotate(-2deg);max-width:100%}
 .zad figure img{display:block;max-width:min(100%,17.5em);max-height:18.5em;width:auto;height:auto}
 .zad p{margin:0;font-size:1.7em;line-height:1.15;color:#b3283b;white-space:pre-line;overflow-wrap:anywhere;max-width:100%}
-.ob .zad{visibility:visible}.ob .k{transform:rotateY(-180deg)}
+.zad.wl img{width:88%}.zad.wl p{font-size:1.5em;color:#2a5c9c}.zad.wl small{font-size:1em;line-height:1.35;color:#5b4a40}.zad a{font-size:1.15em;background:#b3283b;color:#fff;text-decoration:none;border-radius:2em;padding:.6em 1.2em}.zad a:focus-visible{outline:3px solid #2a5c9c;outline-offset:3px}.ob .zad{visibility:visible}.ob .k{transform:rotateY(-180deg)}
 .str,.okl,.okl>*{position:absolute;inset:0;width:100%;height:100%}
 .str{background:#fffdf4;border-radius:3px 12px 12px 3px;box-shadow:0 14px 34px #0f2f3277;padding:1em;display:flex;flex-direction:column;text-align:center}
 .str>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.4em}
@@ -35,15 +35,18 @@ const W={
 babcia:{ok:'Dla Babci',ty:'Najlepsze miejsce na świecie?\nU Babci!',z:'zdjecie-wzor.webp',zt:'Kocham Cię, Babciu!',au:'jedna-osoba',alt:'Wnuczek pokazuje babci swój rysunek',dla:'Kochana Babciu Zosiu!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
 dziadek:{ok:'Dla Dziadka',ty:'Najlepsze miejsce na świecie?\nU Dziadka!',z:'zdjecie-wzor.webp',zt:'Kocham Cię, Dziadku!',au:'jedna-osoba',alt:'Dziadek przytula wnuczka',dla:'Kochany Dziadku Janku!',tx:'Dziękuję za sanki, za wspólne majsterkowanie i za to, że zawsze masz dla mnie czas. Kocham Cię do Księżyca i z powrotem!',od:'Twój Staś'},
 oboje:{ok:'Dla Babci\ni Dziadka',ty:'Najlepsze miejsce na świecie?\nU Babci i Dziadka!',z:'zdjecie-wzor.webp',zt:'Kocham Was!',au:'dla-was',alt:'Chłopiec pokazuje narysowaną laurkę',dla:'Kochana Babciu Zosiu,\nkochany Dziadku Janku!',tx:'Dziękuję za pierogi, za bajki przed snem i za to, że zawsze macie dla mnie czas. Kocham Was do Księżyca i z powrotem!',od:'Wasz Staś'}};
-const T={'jedna-osoba':[[.4,4.9,'Narysowałem słońce i kwiaty,'],[4.9,10.9,'serce czerwone, domek w kwadraty.'],[11.4,17.5,'Może krzywo, może trochę za mało,'],[17.6,22.8,'ale serce całe tu się schowało.']],
+const T={dziewczynka:[[.9,4.75,'Narysowałam słońce i kwiaty,'],[4.8,8.3,'serce czerwone, domek w kwadraty.'],[8.5,11.6,'Może krzywo, może trochę za mało,'],[11.8,15.3,'ale serce całe tu się schowało.']],
+'jedna-osoba':[[.4,4.9,'Narysowałem słońce i kwiaty,'],[4.9,10.9,'serce czerwone, domek w kwadraty.'],[11.4,17.5,'Może krzywo, może trochę za mało,'],[17.6,22.8,'ale serce całe tu się schowało.']],
 'dla-was':[[.6,6.5,'Może krzywo, może trochę za mało,'],[6.7,11.9,'ale serce całe tu się schowało.'],[12.2,17.3,'Niech ta mała kartka zawsze przy Was będzie,'],[17.6,23.9,'bo ja kocham Was najmocniej na świecie – i wszędzie!']]};
 // Adres: #babcia, #dziadek, #oboje = wzór. Kartka klienta: #k=... (treść jest tylko w linku, nie trafia na serwer)
-let k='babcia',d={},zk='';const H=location.hash.slice(1);
-if(W[H])k=H;else if(H.startsWith('k=')){try{const q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(H.slice(2).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(W[q.w]){k=q.w;if(/^[\w-]{22}\.[\w-]{22}$/.test(q.z))zk=q.z;for(const x of['ok','ty','dla','tx','od','zt'])if(typeof q[x]==='string')d[x]=q[x].slice(0,x==='tx'?260:90);$('w').remove()}}catch(e){}}
-if(!$('w')){d.z=zk;d.zt=zk&&d.zt||''}
+let k='babcia',d={},zk='',dar=0,dz=0;const H=location.hash.slice(1);
+if(W[H])k=H;else if(H.startsWith('k=')){try{const q=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(H.slice(2).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(W[q.w]){k=q.w;dar=q.f===1;dz=q.g==='d';if(/^[\w-]{22}\.[\w-]{22}$/.test(q.z))zk=q.z;for(const x of['ok','ty','dla','tx','od','zt'])if(typeof q[x]==='string')d[x]=q[x].slice(0,x==='tx'?260:90);$('w').remove()}}catch(e){}}
+if(!$('w')){d.z=zk;d.zt=zk&&d.zt||'';if(dz){d.au='dziewczynka';d.alt='Dziewczynka przytula narysowaną laurkę'}
+// Kartka zrobiona samodzielnie (za darmo): na odwrocie jest zaproszenie do zrobienia własnej
+if(dar&&!zk){d.z='wl';const e=$('zad');e.classList.add('wl');e.innerHTML='<img alt="" src="oboje-okladka.webp"><p>Komu jeszcze zrobić niespodziankę?</p><small>Tę kartkę można zrobić samemu w 2 minuty, za darmo.</small><a href="../zrob-kartke/" target="_blank" rel="noopener">Zrób swoją kartkę</a><small>zyczeniazimieniem.pl</small>'}}
 const V={...W[k],...d},L=T[V.au];for(const x of['ok','ty','dla','tx','od'])$(x).textContent=V[x];
-$('i0').src=k+'-okladka.webp';$('i1').src=k+'-1.webp';$('i1').alt=V.alt;$('i2').src=k+'-2.webp';a.src=V.au+'.mp3';
-if(V.z){if(!zk)$('i3').src=V.z;$('i3').alt='Zdjęcie';$('zt').textContent=V.zt;$('zt').hidden=!V.zt}else $('zad').remove();
+$('i0').src=k+'-okladka.webp';$('i1').src=(dz?'dziewczynka':k)+'-1.webp';$('i1').alt=V.alt;$('i2').src=k+'-2.webp';a.src=V.au+'.mp3';
+if(V.z==='wl'){}else if(V.z){if(!zk)$('i3').src=V.z;$('i3').alt='Zdjęcie';$('zt').textContent=V.zt;$('zt').hidden=!V.zt}else $('zad').remove();
 if(V.tx.length>170)$('tx').style.fontSize='.88em';addEventListener('hashchange',()=>location.reload());
 function lab(){$('g').textContent=!a.paused&&!a.ended?'Zatrzymaj':a.ended||a.currentTime<.1?'Od nowa':'Graj dalej';if(a.ended&&V.z&&st==2)$('n').classList.add('puls')}
 ['play','pause','ended'].forEach(e=>a.addEventListener(e,lab));
