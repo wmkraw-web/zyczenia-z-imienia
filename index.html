@@ -160,6 +160,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <figure data-do="2027-01-07"><video controls preload="none" playsinline poster="film/wzor-nowyrok-real.jpg" src="film/wzor-nowyrok-real.mp4"></video><figcaption><b class="ruch tak">Animowane</b>Życzenia noworoczne dla rodziców <span>styl: realistyczny · z lektorem · 19 s · 49 zł</span></figcaption></figure>
     <figure data-do="2027-01-07"><video controls preload="none" playsinline poster="film/koledniki-wzor.jpg" src="film/koledniki-wzor.mp4"></video><figcaption><b class="ruch tak">Animowane</b>Teledysk „Kolędnicy” na telefon <span>fragment 38 s</span></figcaption></figure>
   </div>
+  <h3 style="margin-top:30px" id="imieniny">Życzenia imieninowe za darmo</h3>
+  <p style="margin:0 0 6px;color:var(--soft)">Wybierz imię i wyślij krótki film, w którym jeże składają życzenia po imieniu. Są też gotowe teksty do skopiowania.</p>
+  <p style="margin:12px 0 4px"><a class="btn" style="background:var(--red);color:#fff" href="imieniny/">Wybierz imię</a></p>
   <h3 style="margin-top:26px">Posłuchaj fragmentów teledysków</h3>
   <div class="vids">
     <figure><video controls preload="none" playsinline poster="film/rocznica.jpg" src="film/rocznica.mp4"></video><figcaption><b class="ruch tak">Animowane</b>„Zdrowie Janiny i Mariana!” — na rocznicę ślubu <span>piosenka o prawdziwej parze · fragment 50 s · 149 zł</span></figcaption></figure>
@@ -372,7 +375,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
     hAb.textContent = zeZdj ? "skąd są zdjęcia, kto na nich jest i co było najlepsze. Zdjęcia wyślesz, gdy odpiszę" : rysGr ? "ile będzie rysunków (do 25) i jak podpisać grupę na filmie. Zdjęcia prac wyślesz, gdy odpiszę" : grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : rys ? "ile rysunków (od 1 do 5), kto na nich jest i podpis dziecka na obrazek. Zdjęcia rysunków wyślesz, gdy odpiszę" : kartka ? "za co chcesz podziękować, np. „za pierogi i bajki przed snem”, albo gotowe życzenia do wpisania" : zwykle[1];
   };
   prod.addEventListener("change", podpowiedz);
-  const co = { "rysunek": "Ożywiony rysunek (79 zł)", "rysunek-grupa": "Ożywione rysunki całej grupy (99 zł)", "imieniny": "Życzenia z lektorem (39 zł)" }[new URLSearchParams(location.search).get("co")];
+  const co = { "rysunek": "Ożywiony rysunek (79 zł)", "rysunek-grupa": "Ożywione rysunki całej grupy (99 zł)", "imieniny": "Życzenia animowane z lektorem (49 zł)" }[new URLSearchParams(location.search).get("co")];
   if (co) { prod.value = co; podpowiedz(); }
   if (/[?&]co=imieniny\b/.test(location.search)) for (const o of document.querySelectorAll("select option")) if (o.textContent === "Imieniny") o.selected = true;
   for (const a of document.querySelectorAll("[data-prod]")) a.addEventListener("click", podpowiedz);
