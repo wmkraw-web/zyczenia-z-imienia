@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Nagraj głos do laurki</title>
+<style>
+@font-face{font-family:'Baloo 2';font-weight:400 800;src:url(../baloo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA}
+@font-face{font-family:'Baloo 2';font-weight:400 800;src:url(../baloo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}body{margin:0;background:#1b1440;color:#fff;font:500 18px/1.5 Nunito,system-ui,sans-serif}main{max-width:560px;margin:auto;padding:26px 18px 70px}
+h1,h2,button,.duzy{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}h1{font-size:clamp(30px,8vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}h2{font-size:23px;line-height:1.2;margin:0 0 10px}p{margin:0 0 14px;color:#e6dcff}
+section{background:#2b2160;border-radius:22px;padding:20px 18px;margin:18px 0}label.t{display:block;font-weight:700;margin:0 0 6px}
+input[type=text]{width:100%;font:18px Nunito,system-ui,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #7f6bd1;background:#fff;color:#1b1440}.zg{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0}.zg input{width:26px;height:26px;flex:none;margin:1px 0 0;accent-color:#ffb52e}
+button{border:0;border-radius:999px;background:#ffb52e;color:#2a1645;font-size:20px;padding:14px 26px;min-height:56px;cursor:pointer;width:100%}button.d{background:#493a92;color:#fff}button:disabled{opacity:.45;cursor:default}:is(button,input,a):focus-visible{outline:4px solid #fff;outline-offset:3px}
+#nag{background:#f04e63;color:#fff}#nag.trwa{background:#fff;color:#a3172f}.pas{height:12px;border-radius:9px;background:#160f38;overflow:hidden;margin:14px 0 0}.pas i{display:block;height:100%;width:0;background:#3bd0b4}
+.dwa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}#kom{min-height:1.5em;margin:12px 0 0;color:#ffd98a;font-weight:700}
+ul{list-style:none;margin:0 0 14px;padding:0}li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #493a92}li span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}li button{width:auto;min-height:44px;font-size:16px;padding:8px 16px}
+#pod{display:block;width:100%;max-width:260px;margin:0 auto 16px;border-radius:6px;background:#fff}[hidden]{display:none!important}small{color:#c7b8ee}
+</style></head><body><main>
+<h1>Laurka, która mówi</h1><p>Nagraj głos dziecka i wydrukuj kartkę. Babcia skieruje na nią telefon, a rysunek ożyje i przemówi.</p>
+<section><h2>1. Podpis i zgoda</h2><label class="t" for="pod1">Podpis na kartce</label><input type="text" id="pod1" maxlength="40" placeholder="np. Dla Babci od Zosi" autocomplete="off"><p style="margin:8px 0 0"><small>Możesz zostawić puste. Podpis jest tylko na wydruku, nie wysyłamy go.</small></p>
+<label class="zg"><input type="checkbox" id="zgoda"><span>Jestem rodzicem albo mam zgodę rodzica na nagranie głosu dziecka.</span></label></section>
+<section><h2>2. Nagranie, do 10 sekund</h2><p>Na przykład: „Kocham Cię, Babciu!”. Najlepiej w cichym miejscu, telefon blisko buzi.</p>
+<button id="nag" disabled>Nagraj</button><div class="pas" aria-hidden="true"><i id="pas"></i></div><p id="kom" role="status">Najpierw zaznacz zgodę.</p>
+<div class="dwa" id="po" hidden><button class="d" id="odsl">Odsłuchaj</button><button id="zrob">Zrób kartkę</button></div></section>
+<section id="gotowe" hidden><h2>3. Kartki gotowe do druku</h2><canvas id="pod" aria-label="Podgląd ostatniej kartki"></canvas><ul id="lista"></ul><button id="pdf">Pobierz plik do druku</button><p style="margin:14px 0 0"><small>Pobierz plik, zanim zamkniesz stronę. Chcesz nagrać następne dziecko? Zmień podpis i nagraj od nowa, wszystkie kartki będą w jednym pliku.</small></p></section>
+<p><small>Nagranie jest szyfrowane, zanim opuści to urządzenie. Klucz jest tylko w kodzie QR na kartce, więc posłucha go ten, kto ma kartkę. Po 60 dniach nagranie samo się kasuje, a rysunek nadal będzie ożywał.</small></p>
+</main><script src="lame.js"></script><script src="qr.js"></script><script src="arkusz.js"></script><script src="nagraj.js"></script></body></html>

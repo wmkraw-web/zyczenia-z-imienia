@@ -9,11 +9,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;touch-acti
 button{border:0;border-radius:999px;background:#ffb52e;color:#2a1645;font:800 22px "Baloo 2",Nunito,system-ui,sans-serif;padding:17px 34px;min-height:60px;cursor:pointer}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #info{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;background:#1b1440e0;padding:12px 20px;border-radius:22px;transition:opacity .3s}#info:empty{opacity:0}
 [hidden]{display:none!important}small{color:#c7b8ee;font-size:15px;font-weight:500}
-#inna{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));font-size:17px;padding:10px 20px;min-height:48px;background:#1b1440e0;color:#fff}#diag{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));font:500 13px/1.35 system-ui,sans-serif;background:#1b1440c0;padding:6px 10px;border-radius:10px;color:#e6dcff}video{position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none}
+#inna{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));font-size:17px;padding:10px 20px;min-height:48px;background:#1b1440e0;color:#fff}#jeszcze{position:fixed;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom));white-space:nowrap}button:disabled{opacity:.6}#diag{position:fixed;left:14px;top:max(14px,env(safe-area-inset-top));font:500 13px/1.35 system-ui,sans-serif;background:#1b1440c0;padding:6px 10px;border-radius:10px;color:#e6dcff}video{position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0;pointer-events:none}
 </style></head><body>
 <canvas id="c" aria-label="Rysunek ożywający na kartce"></canvas>
 <div id="start"><h1>Ta laurka ożywa!</h1><p id="opis">Połóż kartkę na stole. Dotknij przycisku i skieruj telefon na rysunek.</p><button id="go">Ożyw rysunek</button><small>Obraz z kamery zostaje w Twoim telefonie.</small></div>
 <button id="inna" hidden>Inna kartka</button><div id="diag" hidden></div>
+<button id="jeszcze" hidden>Posłuchaj jeszcze raz</button>
 <div id="info" role="status"></div>
 <script src="aruco.js"></script><script src="silnik.js"></script><script src="laurka.js"></script>
 </body></html>

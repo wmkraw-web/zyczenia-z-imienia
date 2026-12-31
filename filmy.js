@@ -38,6 +38,51 @@ async function zdjecie(request, env, id, film) {
   return odp(200, { id: nowe, dni });
 }
 
+// Głos dziecka do „laurki, która ożywa” (/glos/*). Nagranie jest szyfrowane w przeglądarce, klucz jest tylko w kodzie QR na kartce.
+// Dodawanie bez hasła (nagrywa pani albo rodzic), dlatego: małe pliki, tylko z naszej strony, limity na dobę, znika po 60 dniach.
+// Dzienna pula zapisów Cloudflare jest wspólna z kartkami ze zdjęciem, więc głosy biorą najwyżej 700 z 1000.
+const MAKS_GLOS = 200 * 1024, GLOS_IP = 90, GLOS_DZIEN = 700;
+async function licz(klucz, ile) {
+  const adres = new Request("https://licznik.invalid/" + klucz), pam = globalThis.caches && caches.default;
+  if (!pam) return true;
+  const jest = await pam.match(adres), n = jest ? Number(await jest.text()) || 0 : 0;
+  if (n >= ile) return false;
+  await pam.put(adres, new Response(String(n + 1), { headers: { "Cache-Control": "max-age=90000" } }));
+  return true;
+}
+const hex = (t) => [...t].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function glos(request, env, id) {
+  const H = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
+  const o = (status, dane) => new Response(JSON.stringify(dane), { status, headers: { ...H, "Content-Type": "application/json" } });
+  if (!env.ZDJECIA) return o(503, { blad: "schowek wyłączony" });
+  const dobreId = /^[\w-]{16}$/.test(id);
+  if (request.method === "GET") {
+    const dane = dobreId && await env.ZDJECIA.get("g:" + id, "arrayBuffer");
+    return dane ? new Response(dane, { headers: { ...H, "Content-Type": "application/octet-stream" } }) : o(404, { blad: "brak nagrania" });
+  }
+  if (request.method !== "POST" && request.method !== "DELETE") return o(405, { blad: "zła metoda" });
+  if (request.headers.get("Origin") !== new URL(request.url).origin) return o(403, { blad: "zła strona" });
+  const kasuj = request.headers.get("X-Kasuj") || "";
+  if (!/^[\w-]{22}$/.test(kasuj)) return o(400, { blad: "brak klucza kasowania" });
+  const kh = hex(await skrot(kasuj));
+  if (request.method === "DELETE") {
+    if (!dobreId) return o(400, { blad: "zły adres" });
+    const { value, metadata } = await env.ZDJECIA.getWithMetadata("g:" + id, "arrayBuffer");
+    if (!value) return o(200, { ok: true });
+    if (!metadata || metadata.kh !== kh) return o(403, { blad: "zły klucz" });
+    await env.ZDJECIA.delete("g:" + id); return o(200, { ok: true });
+  }
+  if (id) return o(400, { blad: "zły adres" });
+  if (Number(request.headers.get("Content-Length")) > MAKS_GLOS) return o(413, { blad: "za duże" });
+  const dane = await request.arrayBuffer();
+  if (dane.byteLength < 600 || dane.byteLength > MAKS_GLOS) return o(413, { blad: "zły rozmiar" });
+  const dzis = new Date().toISOString().slice(0, 10), ip = hex(await skrot(dzis + (request.headers.get("CF-Connecting-IP") || ""))).slice(0, 24);
+  if (!await licz(dzis + "/ip/" + ip, GLOS_IP) || !await licz(dzis + "/razem", GLOS_DZIEN)) return o(429, { blad: "limit na dziś" });
+  const nowe = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(12)))).replace(/\+/g, "-").replace(/\//g, "_");
+  await env.ZDJECIA.put("g:" + nowe, dane, { expirationTtl: DNI * 86400, metadata: { kh } });
+  return o(200, { id: nowe, dni: DNI });
+}
+
 export default {
   async fetch(request, env) {
     // Adres bez www zawsze przenosi na www (jeden adres dla Google i linków).
@@ -47,6 +92,7 @@ export default {
       return Response.redirect(url.href, 301);
     }
     if (url.pathname.startsWith("/zdjecie/")) return zdjecie(request, env, url.pathname.slice(9), url.searchParams.has("film"));
+    if (url.pathname.startsWith("/glos/")) return glos(request, env, url.pathname.slice(6));
     const range = request.headers.get("Range");
     const h = new Headers(request.headers);
     h.delete("Range"); h.delete("If-Range");

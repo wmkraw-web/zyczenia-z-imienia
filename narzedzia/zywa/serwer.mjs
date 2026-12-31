@@ -1,0 +1,4 @@
+import {Miniflare} from 'miniflare';import fs from 'fs';import path from 'path';
+const R='/home/claude/zyczenia-z-imienia',T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.woff2':'font/woff2','.mp3':'audio/mpeg','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'};
+const mf=new Miniflare({port:8787,modules:[{type:'ESModule',path:'filmy.mjs',contents:fs.readFileSync(R+'/filmy.js','utf8')}],compatibilityDate:'2026-06-01',kvNamespaces:['ZDJECIA'],bindings:{KREATOR_HASLO:'testowe-haslo-lokalne-123'},serviceBindings:{ASSETS:async r=>{let p=new URL(r.url).pathname;if(p.endsWith('/'))p+='index.html';const f=path.join(R,p);const {Response}=await import('miniflare');return fs.existsSync(f)&&fs.statSync(f).isFile()?new Response(fs.readFileSync(f),{headers:{'content-type':T[path.extname(f)]||'application/octet-stream'}}):new Response('404',{status:404})}}});
+await mf.ready;console.log('ok');
