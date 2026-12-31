@@ -2,6 +2,8 @@
 // Filmik pojawia się na stronie sam, gdy jest plik film/imieniny/<id>.mp4 i okładka <id>.jpg (z „Serii imion” w Teledyskach).
 import fs from "node:fs";
 import dane from "./imieniny-dane.mjs";
+import glowna from "./imieniny-glowna.mjs";
+const KAL = JSON.parse(fs.readFileSync("narzedzia/imieniny-kalendarz.json", "utf8")); // zgodne w dwóch niezależnych spisach (npm: imieniny, namedays) + daty z imieniny-dane
 const W = "https://www.zyczeniazimieniem.pl", MIES = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"], MN = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
 const dz = (d) => { const [m, x] = d.split("-").map(Number); return `${x} ${MIES[m - 1]}`; };
 const lista = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " i " + a[a.length - 1];
@@ -25,13 +27,17 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(-
 .pas{background:light-dark(#fff7e6,#231d12)}.dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 48px}.zw{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.zw li{font:800 21px "Baloo 2",sans-serif;padding:4px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}.lk a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;min-height:48px;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:800}.lk a:hover{border-color:var(--red)}.lk span{font-weight:400;color:var(--soft);font-size:16px;white-space:nowrap}
 footer{padding:26px 0 44px;color:var(--soft);font-size:16px}[hidden]{display:none!important}@media(max-width:760px){.hero .w{grid-template-columns:1fr}.top a+a+a{display:none}}`;
-const glowa = (tytul, opis, sciezka, obraz, w) => `<!DOCTYPE html>
+const CSSF = `.fi{position:relative;container-type:inline-size;aspect-ratio:9/16;overflow:hidden;cursor:pointer}.fi video{display:block;width:100%;height:100%;object-fit:cover}
+.fi-napis{position:absolute;inset:14% 5% auto;text-align:center;pointer-events:none;white-space:pre-line;font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:var(--r,12cqw);line-height:1.08;color:#fff;-webkit-text-stroke:.13em #24123f;paint-order:stroke fill;text-shadow:0 .6cqw 3cqw rgba(10,6,30,.65)}.fi-zolty{color:#ffd84d}
+.fi-od{position:absolute;left:0;right:0;bottom:7.5%;margin:auto;width:fit-content;max-width:88%;padding:1.2cqw 5cqw;border-radius:99px;background:#fffaf6;color:#7d0f22;font:800 6cqw/1.3 "Baloo 2",Nunito,sans-serif;text-align:center;opacity:0;pointer-events:none}
+.fi-graj{position:absolute;inset:auto 0 17%;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2b171c;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}.fi-graj svg{width:52px}.fi-gra .fi-graj{opacity:0;pointer-events:none}`;
+const glowa = (tytul, opis, sciezka, obraz, w, styl = "", meta = "") => `<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(tytul)}</title><meta name="description" content="${e(opis)}">
 <link rel="canonical" href="${W}${sciezka}"><link rel="icon" href="${w}favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="${e(tytul)}"><meta property="og:description" content="${e(opis)}"><meta property="og:url" content="${W}${sciezka}">${obraz ? `<meta property="og:image" content="${W}${obraz}">` : ""}<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body>
+<style>${CSS}${styl}</style>${meta}</head><body>
 <header class="top"><div class="w"><a class="logo" href="${w}">${LOGO}Życzenia z imieniem</a><a href="${w}imieniny/">Imieniny</a><a href="${w}#cennik">Cennik</a></div></header>`;
 const STOPKA = (w) => `<footer><div class="w">Teksty możesz wysyłać dalej za darmo. Filmy powstają z pomocą sztucznej inteligencji, a każdy sprawdzam sam. <a href="${w}">zyczeniazimieniem.pl</a></div></footer>`;
 // ile dni do imienin, liczone w przeglądarce (strona nie starzeje się)
@@ -59,15 +65,7 @@ document.getElementById('wyslij').onclick=async(ev)=>{const b=ev.currentTarget,u
   fs.mkdirSync(`imieniny/${x.id}`, { recursive: true });
   fs.writeFileSync(`imieniny/${x.id}/index.html`, html);
 }
-const mies = MN.map((nazwa, m) => [nazwa, poDacie.filter((x) => +x.d.slice(0, 2) === m + 1)]).filter(([, l]) => l.length);
-fs.writeFileSync("imieniny/index.html", glowa("Życzenia imieninowe z imieniem. Gotowe teksty na każde imieniny", `Gotowe życzenia imieninowe dla ${dane.length} imion: krótkie, z uśmiechem, od serca i oficjalne. Do każdego krótki film z imieniem. Za darmo.`, "/imieniny/", "/img/podglad-linku.jpg", "../") + `
-<main><section class="hero"><div class="w jeden"><div><h1>Życzenia imieninowe z&nbsp;imieniem</h1><p>Wybierz imię i wyślij krótki film, w którym jeże składają życzenia po imieniu. Obok są gotowe teksty do skopiowania. Wszystko za darmo.</p></div></div></section>
-<section><div class="w"><h2>Najbliższe imieniny</h2><ul class="lk" id="blisko"></ul></div></section>
-<section class="pas"><div class="w">${mies.map(([nazwa, l]) => `<h3 style="margin-top:22px">${nazwa}</h3><ul class="lk" data-lista>${l.map((x) => `<li><a href="${x.id}/" data-d="${x.d}">${e(x.n)}<span>${dz(x.d)}</span></a></li>`).join("")}</ul>`).join("")}<p style="margin-top:22px;color:var(--soft)">Podaję datę obchodzoną najczęściej. Wiele imion ma ich w kalendarzu kilka, pozostałe są na stronie imienia.</p></div></section>
-<section><div class="w"><h2>Nie ma Twojego imienia?</h2><p style="max-width:40em">Napisz, dopiszę je. A jeśli chcesz film z życzeniami od Ciebie, zrobię go na zamówienie dla każdego imienia.</p><a class="btn red" href="../?co=imieniny#zamow">Napisz albo zamów</a></div></section></main>${STOPKA("../")}
-<script>${JSDNI}
-const b=document.getElementById('blisko');[...document.querySelectorAll('[data-d]')].map(a=>({a,n:zaIle(a.dataset.d)})).sort((x,y)=>x.n-y.n).slice(0,6).forEach(({a,n})=>{const l=document.createElement('li'),c=a.cloneNode(true);c.querySelector('span').textContent=opis(n);l.append(c);b.append(l)});
-</script></body></html>`);
+glowna({ fs, dane, poDacie, KAL, MIES, MN, dz, e, glowa, STOPKA, JSDNI, CSSF, LOGO });
 // mapa strony: stare adresy zostają, imieniny dopisane
 const stare = fs.readFileSync("sitemap.xml", "utf8").match(/<loc>[^<]+<\/loc>/g).map((s) => s.slice(5, -6)).filter((u) => !u.includes("/imieniny/"));
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...stare, `${W}/imieniny/`, ...poDacie.map((x) => `${W}/imieniny/${x.id}/`)].map((u) => `<url><loc>${u}</loc></url>`).join("")}</urlset>\n`);
