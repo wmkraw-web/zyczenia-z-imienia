@@ -24,12 +24,18 @@ const iloczyn=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0
 // ---------- szukanie kartki ----------
 const det=new AR.Detector({dictionaryName:'ARUCO_4X4_1000',maxHammingDistance:0});
 const mc=document.createElement('canvas'),mx=mc.getContext('2d',{willReadFrequently:true});
-function szukaj(src,W,H,bok){const k=Math.min(1,bok/Math.max(W,H));mc.width=Math.round(W*k);mc.height=Math.round(H*k);mx.drawImage(src,0,0,mc.width,mc.height);
+function zPar(pary,n,W,H){if(n<2)return{n};const h=homografia(pary);if(!h)return{n:0};let bl=0;for(const [p,q] of pary){const a=rzut(h,...p);bl+=Math.hypot(a[0]-q[0],a[1]-q[1])}bl/=pary.length;return bl<Math.max(W,H)*.008?{n,H:h,blad:bl}:{n:0}}
+const tc=document.createElement('canvas'),tx=tc.getContext('2d',{willReadFrequently:true}),KAF=84;tc.width=tc.height=KAF*2;
+function dogon(src,W,H,h){tx.fillStyle='#888';tx.fillRect(0,0,KAF*2,KAF*2);const okna=ROGI.map(([x,y],i)=>{const c=rzut(h,x+M/2,y+M/2),r=Math.max(...[[0,0],[M,0],[M,M],[0,M]].map(d=>{const q=rzut(h,x+d[0],y+d[1]);return Math.hypot(q[0]-c[0],q[1]-c[1])}))*1.55;
+  if(c[0]<0||c[1]<0||c[0]>W||c[1]>H||r<8)return null;const k=KAF/(2*r),ox=(i%2)*KAF,oy=(i>>1)*KAF;tx.save();tx.beginPath();tx.rect(ox,oy,KAF,KAF);tx.clip();const x0=Math.max(0,c[0]-r),y0=Math.max(0,c[1]-r),x1=Math.min(W,c[0]+r),y1=Math.min(H,c[1]+r);
+  tx.drawImage(src,x0,y0,x1-x0,y1-y0,ox+(x0-c[0]+r)*k,oy+(y0-c[1]+r)*k,(x1-x0)*k,(y1-y0)*k);tx.restore();return{k,ox,oy,x:c[0]-r,y:c[1]-r}});
+ let l=[];try{l=det.detect(tx.getImageData(0,0,KAF*2,KAF*2))}catch(e){}const pary=[],jest=new Set();
+ for(const m of l){const o=okna[m.id];if(!o||m.id>3||jest.has(m.id))continue;const c=m.corners.map(q=>[(q.x+.5-o.ox)/o.k+o.x,(q.y+.5-o.oy)/o.k+o.y]);if(m.corners.some(q=>q.x<o.ox||q.y<o.oy||q.x>o.ox+KAF||q.y>o.oy+KAF))continue;jest.add(m.id);const [x,y]=ROGI[m.id];[[x,y],[x+M,y],[x+M,y+M],[x,y+M]].forEach((p,i)=>pary.push([p,c[i]]))}
+ return zPar(pary,jest.size,W,H)}
+function szukaj(src,W,H,bok,poprz){if(poprz){const r=dogon(src,W,H,poprz);if(r.H)return r}const k=Math.min(1,bok/Math.max(W,H));mc.width=Math.round(W*k);mc.height=Math.round(H*k);mx.drawImage(src,0,0,mc.width,mc.height);
  const im=mx.getImageData(0,0,mc.width,mc.height);let r=[];try{r=det.detect(im)}catch(e){}
  const pary=[],jest=new Set();for(const m of r){if(m.id>3||jest.has(m.id))continue;jest.add(m.id);const [x,y]=ROGI[m.id];[[x,y],[x+M,y],[x+M,y+M],[x,y+M]].forEach((p,i)=>pary.push([p,[(m.corners[i].x+.5)/k,(m.corners[i].y+.5)/k]]))}
- if(jest.size<2)return{n:jest.size};const h=homografia(pary);if(!h)return{n:0};
- let bl=0;for(const [p,q] of pary){const a=rzut(h,...p);bl+=Math.hypot(a[0]-q[0],a[1]-q[1])}bl/=pary.length;
- if(!(bl<Math.max(W,H)*.006))return{n:0};return{n:jest.size,H:h,blad:bl}}
+ return zPar(pary,jest.size,W,H)}
 
 // ---------- wyprostowanie i wycinanie postaci ----------
 function wyprostuj(src,W,H,h){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,W,H);const s=x.getImageData(0,0,W,H).data;
@@ -87,24 +93,33 @@ function wytnij(o){const {w,g,d}=o,pe=o.pe,n=w*g,r=new Float32Array(n);
   cx.putImageData(im,0,0);czesci.push({c,n:q.n,x:POLE.x0+x0/S,y:POLE.y0+y0/S,w:W/S,h:G/S})}
  // czysta kartka pod spodem (także pod drobinkami)
  for(let i=0;i<n;i++)if(m[i])zakryj[i]=1;
- const Dz=odleglosc(zakryj,w,g,1),pc=document.createElement('canvas');pc.width=w;pc.height=g;const px=pc.getContext('2d'),pi=px.createImageData(w,g);
- for(let i=0;i<n;i++){for(let e=0;e<3;e++)pi.data[i*4+e]=pe[e][i]+(Math.random()-.5)*3;pi.data[i*4+3]=255*Math.max(0,Math.min(1,1.6-Dz[i]/5))}px.putImageData(pi,0,0);
+ const Dz=odleglosc(zakryj,w,g,1),pc=document.createElement('canvas');pc.width=w>>1;pc.height=g>>1;const px=pc.getContext('2d'),pi=px.createImageData(pc.width,pc.height);
+ for(let j=0;j<pc.height;j++)for(let i=0;i<pc.width;i++){const t=Math.max(0,Math.min(1,(8*S-Dz[j*2*w+i*2])/(3.5*S)));pi.data[(j*pc.width+i)*4+3]=255*t*t*(3-2*t)}px.putImageData(pi,0,0);
+ const wolne=[];for(let y=38;y<235;y+=6)for(let x=17;x<194;x+=6){const i=(y-POLE.y0)*S|0,k=(x-POLE.x0)*S|0;if(Dz[i*w+k]>5*S)wolne.push([x,y])}
+ for(let x=34;x<=178;x+=9)wolne.push([x,31],[x,241.5]);for(let y=36;y<=262;y+=8)wolne.push([10.4,y],[199.6,y]);
  // ulubione kolory dziecka – z nich będzie konfetti
  const H={};for(let i=0;i<n;i+=11)if(m[i]){const a=[0,1,2].map(e=>Math.min(1,d[i*4+e]/pe[e][i])),mx=Math.max(...a),mn=Math.min(...a);if(mx-mn<.25)continue;const k=a.map(v=>Math.round(v*4)).join();(H[k]=H[k]||[0,0,0,0]);H[k][3]++;for(let e=0;e<3;e++)H[k][e]+=a[e]}
  const kol=Object.values(H).sort((a,b)=>b[3]-a[3]).slice(0,8).map(q=>[q[0]/q[3],q[1]/q[3],q[2]/q[3]]);
- return{czesci,kartka:pc,kolory:kol.length?kol:[[.94,.3,.39],[1,.7,.18],[.23,.72,.64],[.36,.55,.94]],zakryte:zakryj.reduce((a,b)=>a+b,0)/n}}
+ return{czesci,kartka:pc,wolne,kolory:kol.length?kol:[[.94,.3,.39],[1,.7,.18],[.23,.72,.64],[.36,.55,.94]],zakryte:zakryj.reduce((a,b)=>a+b,0)/n}}
+
+// ---------- bieżący kolor papieru pod zaklejką (telefon sam zmienia jasność i odcień) ----------
+const KX=14,KY=16,lc=document.createElement('canvas'),lx=lc.getContext('2d',{willReadFrequently:true});
+function swiatlo(src,W,H,h,wolne,stare){const k=320/Math.max(W,H);lc.width=Math.round(W*k);lc.height=Math.round(H*k);lx.drawImage(src,0,0,lc.width,lc.height);const d=lx.getImageData(0,0,lc.width,lc.height).data,P=[];
+ for(const [x,y] of wolne){const [u,v]=rzut(h,x,y),i=u*k|0,j=v*k|0;if(i<1||j<1||i>=lc.width-1||j>=lc.height-1)continue;const q=(j*lc.width+i)*4;P.push([x,y,d[q],d[q+1],d[q+2]])}
+ if(P.length<12)return stare;const g=P.map(p=>p[3]).sort((a,b)=>a-b),md=g[g.length>>1],Q=P.filter(p=>p[3]>md*.6),o=new Float32Array(KX*KY*3);
+ for(let j=0;j<KY;j++)for(let i=0;i<KX;i++){const x=POLE.x0+(i+.5)/KX*(POLE.x1-POLE.x0),y=POLE.y0+(j+.5)/KY*(POLE.y1-POLE.y0);let w=0,s=[0,0,0];for(const p of Q){const a=1/Math.pow((p[0]-x)**2+(p[1]-y)**2+90,2);w+=a;s[0]+=p[2]*a;s[1]+=p[3]*a;s[2]+=p[4]*a}for(let e=0;e<3;e++){const v=s[e]/w,n=(j*KX+i)*3+e;o[n]=stare?stare[n]+(v-stare[n])*.6:v}}return o}
 
 // ---------- rysowanie ----------
 function Scena(cv){const gl=cv.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:true});if(!gl)throw Error('webgl');
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec3 p;attribute vec2 t;uniform mat4 m;varying vec2 v;void main(){v=t;gl_Position=m*vec4(p,1.);}`));
- gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec4 k;uniform float cien;void main(){vec4 c=texture2D(s,v);if(cien>.5){float a=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)a+=texture2D(s,v+vec2(float(i),float(j))*.018).a;gl_FragColor=vec4(0.08,0.05,0.12,1.)*(a/25.*k.a);}else gl_FragColor=vec4(c.rgb*k.rgb*c.a,c.a)*k.a;}`));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec4 k;uniform float cien;uniform sampler2D s2;void main(){vec4 c=texture2D(s,v);if(cien>1.5){vec3 p=texture2D(s2,v).rgb;float n=fract(sin(dot(floor(v*vec2(420.,480.)),vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor=vec4(p+n*.022,1.)*(c.a*k.a);}else if(cien>.5){float a=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)a+=texture2D(s,v+vec2(float(i),float(j))*.018).a;gl_FragColor=vec4(0.08,0.05,0.12,1.)*(a/25.*k.a);}else gl_FragColor=vec4(c.rgb*k.rgb*c.a,c.a)*k.a;}`));
  gl.linkProgram(P);gl.useProgram(P);const L=n=>gl.getUniformLocation(P,n),um=L('m'),uk=L('k'),uc=L('cien'),bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);
  const ap=gl.getAttribLocation(P,'p'),at=gl.getAttribLocation(P,'t');gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(at,2,gl.FLOAT,false,20,12);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  const tex=src=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);if(src)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return t};
- const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],vt=tex();
- return{gl,tex,pasek(t,pt,m,k,cien){gl.bindTexture(gl.TEXTURE_2D,t);gl.uniformMatrix4fv(um,false,m||I);gl.uniform4fv(uk,k||[1,1,1,1]);gl.uniform1f(uc,cien?1:0);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLE_STRIP,0,pt.length/5)},
+ const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],vt=tex(),pt2=tex(),pb=new Uint8Array(KX*KY*4);gl.uniform1i(L('s2'),1);
+ return{gl,tex,papier(o){for(let i=0;i<KX*KY;i++){for(let e=0;e<3;e++)pb[i*4+e]=o[i*3+e];pb[i*4+3]=255}gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,pt2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,KX,KY,0,gl.RGBA,gl.UNSIGNED_BYTE,pb);gl.activeTexture(gl.TEXTURE0)},pasek(t,pt,m,k,cien){gl.bindTexture(gl.TEXTURE_2D,t);gl.uniformMatrix4fv(um,false,m||I);gl.uniform4fv(uk,k||[1,1,1,1]);gl.uniform1f(uc,cien||0);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pt),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLE_STRIP,0,pt.length/5)},
   kamera(src,przyc){gl.viewport(0,0,cv.width,cv.height);gl.bindTexture(gl.TEXTURE_2D,vt);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);const j=przyc||1;this.pasek(vt,[-1,1,0,0,0,-1,-1,0,0,1,1,1,0,1,0,1,-1,0,1,1],I,[j,j,j,1])}}}
 // macierz: płaszczyzna kartki dokładnie według homografii, a „w górę” liczone z geometrii
 function macierz(H,W,G){const f=.8*Math.max(W,G),cx=W/2,cy=G/2,kol=c=>{const z=H[2][c];return[(H[0][c]-cx*z)/f,(H[1][c]-cy*z)/f,z]};let r1=kol(0),r2=kol(1);const s=Math.sqrt(dl(r1)*dl(r2));let r3=iloczyn(r1,r2);const l=dl(r3);r3=r3.map(v=>-v/l*s);
@@ -114,5 +129,5 @@ function macierz(H,W,G){const f=.8*Math.max(W,G),cx=W/2,cy=G/2,kol=c=>{const z=H
  const m=[];const u=1/H[2][2];for(const k of c)m.push((2*k[0]/W-k[2])*u,(k[2]-2*k[1]/G)*u,0,k[2]*u);return{m,kat}}
 const naEkran=(m,x,y,z,W,G)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(((m[0]*x+m[4]*y+m[8]*z+m[12])/w)+1)/2*W,(1-(m[1]*x+m[5]*y+m[9]*z+m[13])/w)/2*G]};
 
-window.Laurka={PW,PH,S,POLE,szukaj,wyprostuj,wytnij,homografia,rzut,macierz,naEkran,Scena};
+window.Laurka={swiatlo,PW,PH,S,POLE,szukaj,wyprostuj,wytnij,homografia,rzut,macierz,naEkran,Scena};
 })();

@@ -14,12 +14,12 @@ function ozyw(src,H){const o=L.wyprostuj(src,W,G,H),r=L.wytnij(o);if(!r.czesci.l
  [...cc].sort((a,b)=>a.w*a.h-b.w*b.h).forEach((p,i)=>p.op=.5+i*.38);
  cc.forEach((p,i)=>{p.lata=p.y+p.h<POLE.y0+(POLE.y1-POLE.y0)*.52&&p.h<95;p.f=i*1.7;p.duza=p.w>150&&p.h>150;p.skok=-9});
  const bi=document.createElement('canvas');bi.width=bi.height=64;const x=bi.getContext('2d');x.fillStyle='#fff';x.translate(32,36);x.scale(5.2,5.2);x.fill(new Path2D('M0 5C-9-1-6-6.500-2.500-6-1-5.800 0-4.500 0-4 0-4.500 1-5.800 2.500-6 6-6.500 9-1 0 5z'));
- stan={cz:cc,tlo:sc.tex(r.kartka),kol:r.kolory,serce:sc.tex(bi),zakryte:r.zakryte};return true}
+ stan={cz:cc,tlo:sc.tex(r.kartka),wolne:r.wolne,sw:null,kol:r.kolory,serce:sc.tex(bi),zakryte:r.zakryte};return true}
 function skok(p,t){p.skok=t;if(ac){const T=ac.currentTime,b=60+Math.round(20*Math.random());[0,4,7].forEach((d,i)=>nuta(HZ(b+12+d),T+i*.06,.14,.35))}iskry(p,t,14)}
 function iskry(p,t,n){for(let i=0;i<n;i++)cz.push({x:p.x+p.w*Math.random(),y:p.y+p.h*.6,z:12,vx:(Math.random()-.5)*70,vy:(Math.random()-.7)*60,vz:70+Math.random()*80,t,r:3+Math.random()*4,k:stan.kol[Math.random()*stan.kol.length|0],o:Math.random()*6})}
 const siatka=(f,n=14)=>{const o=[];for(let i=0;i<=n;i++){const v=i/n;o.push(...f(0,v),0,1-v,...f(1,v),1,1-v)}return o};
 function rysuj(src,H,t){sc.kamera(src,1);if(!stan||!H)return;const {m,kat}=L.macierz(H,W,G),T=t-t0;
- const P=(a,b,c,d)=>[a,b,0,0,0,a,d,0,0,1,c,b,0,1,0,c,d,0,1,1];const w=gl(T/.35);sc.pasek(stan.tlo,P(POLE.x0,POLE.y0,POLE.x1,POLE.y1),m,[1,1,1,w]);
+ const P=(a,b,c,d)=>[a,b,0,0,0,a,d,0,0,1,c,b,0,1,0,c,d,0,1,1];const w=gl(T/.35);if(!stan.sw||(rysuj.i=(rysuj.i||0)+1)%3===0){stan.sw=L.swiatlo(src,W,G,H,stan.wolne,stan.sw);if(stan.sw)sc.papier(stan.sw)}if(stan.sw)sc.pasek(stan.tlo,P(POLE.x0,POLE.y0,POLE.x1,POLE.y1),m,[1,1,1,w],2);
  const bok=Math.max(.45,Math.min(1.3,kat+.28));
  const licz=p=>{const u=pruz((T-p.op)/1.25),s=t-p.skok,hop=s<1?Math.abs(Math.sin(s*Math.PI*2))*(1-s)*34:0,rytm=T-p.op-1.2>0?gl((T-p.op-1.2)/1):0,b=t*4.6+p.f;
   const a=u*bok*(p.duza?.55:1),z0=(p.lata?u*(20+5*Math.sin(t*1.9+p.f)):u*2+rytm*Math.max(0,Math.sin(b))*7)+hop,sk=1+(p.lata?rytm*.05*Math.sin(t*3.4+p.f):0)+(1-u)*0,zg=(p.lata?.05:.1)*rytm*Math.sin(b/2)+(s<1?.12*Math.sin(s*12)*(1-s):0),sq=1+(p.lata?0:rytm*.045*Math.sin(b+1.2));return{u,a,z0,sk,zg,sq}};
@@ -33,8 +33,8 @@ function rysuj(src,H,t){sc.kamera(src,1);if(!stan||!H)return;const {m,kat}=L.mac
 // ---------- śledzenie ----------
 const ROG=[[0,0],[210,0],[210,297],[0,297]];
 function krok(src,w,h,t){if(!sc)sc=L.Scena(cv);if(w!==W||h!==G){poza=null;W=cv.width=w;G=cv.height=h}
- const r=L.szukaj(src,W,G,krok.bok);if(r.H){const n=ROG.map(p=>L.rzut(r.H,...p));if(poza&&t-ost<.6){const d=n.reduce((a,p,i)=>a+Math.hypot(p[0]-poza[i][0],p[1]-poza[i][1]),0)/4,k=Math.min(1,.22+d/Math.max(W,G)*28);poza=poza.map((p,i)=>[p[0]+(n[i][0]-p[0])*k,p[1]+(n[i][1]-p[1])*k])}else poza=n;ost=t;
-  if(!stan){seria=r.n===4?seria+1:0;info(r.n===4?'Trzymaj chwilę nieruchomo…':'Pokaż całą kartkę, z czterema rogami');if(seria>=6){if(ozyw(src,r.H)){t0=t;zagrane=t;info('')}else{info('Nie widzę rysunku. Podejdź bliżej albo zapal światło.');seria=-10}}}else info('')}
+ const r=L.szukaj(src,W,G,krok.bok,stan&&poza&&t-ost<.3?krok.H:null);if(r.H){const n=ROG.map(p=>L.rzut(r.H,...p));if(poza&&t-ost<.6){const d=n.reduce((a,p,i)=>a+Math.hypot(p[0]-poza[i][0],p[1]-poza[i][1]),0)/4,k=Math.min(1,.22+d/Math.max(W,G)*28);poza=poza.map((p,i)=>[p[0]+(n[i][0]-p[0])*k,p[1]+(n[i][1]-p[1])*k])}else poza=n;ost=t;
+  if(!stan){seria=r.n>2?seria+1:0;info(r.n>2?'Trzymaj chwilę nieruchomo…':'Pokaż całą kartkę, z czterema rogami');if(seria>=6){if(ozyw(src,r.H)){t0=t;zagrane=t;info('')}else{info('Nie widzę rysunku. Podejdź bliżej albo zapal światło.');seria=-10}}}else info('')}
  else if(t-ost>.7){info(stan?'Skieruj telefon na laurkę':'Skieruj telefon na kartkę, tak żeby było widać cztery rogi');seria=0}
  const H=poza&&t-ost<.7?L.homografia(ROG.map((p,i)=>[p,poza[i]])):null;krok.H=H;krok.n=r.n||0;if(stan&&H)gra(t);rysuj(src,H,t);return{n:r.n||0,ma:!!stan}}
 krok.bok=720;
@@ -43,7 +43,7 @@ $('go').onclick=async()=>{try{ac=new (window.AudioContext||window.webkitAudioCon
  const v=document.createElement('video');v.playsInline=true;v.muted=true;v.setAttribute('playsinline','');document.body.append(v);
  try{v.srcObject=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});await v.play()}catch(e){$('opis').textContent=e.name==='NotAllowedError'?'Telefon nie pozwolił użyć kamery. Odśwież stronę i wybierz „Zezwól”.':'Nie udało się włączyć kamery. Otwórz tę stronę w Chrome albo Safari.';return}
  $('start').hidden=true;try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
- let kl=0,od=performance.now();$('diag').hidden=false;const petla=()=>{if(v.videoWidth&&v.readyState>1){const a=performance.now();krok(v,v.videoWidth,v.videoHeight,a/1000);const d=performance.now()-a;kl++;if(a-od>1000){$('diag').textContent=`próba · ${v.videoWidth}×${v.videoHeight} · ${Math.round(kl*1000/(a-od))} kl./s · rogi ${krok.n}/4`;kl=0;od=a}$('inna').hidden=!stan;window.ms=(window.ms||d)*.9+d*.1;if(window.ms>45&&krok.bok>480)krok.bok-=10}requestAnimationFrame(petla)};petla()};
+ let kl=0,od=performance.now();$('diag').hidden=false;const petla=()=>{if(v.videoWidth&&v.readyState>1){const a=performance.now();krok(v,v.videoWidth,v.videoHeight,a/1000);const d=performance.now()-a;kl++;if(a-od>1000){$('diag').textContent=`próba 2 · ${Math.round(kl*1000/(a-od))} kl./s · rogi ${krok.n}/4`;kl=0;od=a}$('inna').hidden=!stan;$('diag').style.opacity=stan?.6:1;window.ms=(window.ms||d)*.9+d*.1;if(window.ms>45&&krok.bok>480)krok.bok-=10}requestAnimationFrame(petla)};petla()};
 $('inna').onclick=()=>{stan=null;poza=null;seria=-25;cz.length=0;info('Połóż następną kartkę i skieruj na nią telefon')};
 window.LaurkaTest={krok,skok:(i,t)=>skok(stan.cz[i],t),stan:()=>stan,start(){$('start').hidden=true}};
 })();
