@@ -266,7 +266,7 @@ textarea{min-height:110px;resize:vertical}
     </div>
     <label>Dla kogo <span class="hint" id="to-hint">tak, jak ma być na ekranie, np. „Babciu i Dziadku”</span><input id="to" type="text" autocomplete="off"></label>
     <label>Od kogo <span class="hint">podpis na końcu, np. „Ania, Tomek i dzieci”</span><input id="from" type="text" autocomplete="off"></label>
-    <label>Coś o tej osobie <span class="hint" id="about-hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
+    <label><span id="about-co">Coś o tej osobie</span> <span class="hint" id="about-hint">co lubi, wspólne wspomnienie, powiedzonko — im więcej, tym bardziej osobiście</span><textarea id="about"></textarea></label>
     <label>Twoje imię i kontakt <span class="hint">telefon albo e-mail, żebym mógł odesłać tekst</span><input id="me" type="text" autocomplete="name"></label>
     <div id="zdj" hidden><p style="margin:0 0 8px">Zdjęcie wyślesz mi później, gdy odpiszę na zamówienie. Wystarczy zwykłe zdjęcie z telefonu.</p><label style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" id="zgoda" style="width:24px;min-height:24px;height:24px;flex:none;margin:0;padding:0"><span>Jestem rodzicem lub opiekunem prawnym dziecka ze zdjęcia i zgadzam się na użycie zdjęcia w tej kartce. Zgodę mogę wycofać w każdej chwili — wtedy usunę zdjęcie.</span></label></div>
     <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -372,6 +372,7 @@ footer h3{color:#fff;font-size:18px}footer details{border-color:#45292f;padding:
   const podpowiedz = () => {
     const grupa = prod.value.startsWith("Bajka dla grupy"), bajka = /bajk/i.test(prod.value), kartka = prod.value.startsWith("Kartka"), rys = prod.value.startsWith("Ożywiony"), rysGr = prod.value.startsWith("Ożywione"), zeZdj = prod.value.includes("z Waszych zdjęć"), zestaw = prod.value.startsWith("Zestaw");
     document.getElementById("zdj").hidden = !zeZdjeciem();
+    document.getElementById("about-co").textContent = zestaw ? "Co przygotować" : "Coś o tej osobie";
     hTo.textContent = zestaw ? "ile dzieci i w jakim wieku, np. „20 dzieci, 5 lat” — bez imion" : grupa ? "nazwa grupy, np. „Biedronki” — bez imion dzieci" : bajka ? "imię i wiek dziecka, np. „Zosia, 5 lat”" : zwykle[0];
     hAb.textContent = zestaw ? "co ma być w zestawie, jaki klimat i kolory. Dostaniesz pliki do druku" : zeZdj ? "skąd są zdjęcia, kto na nich jest i co było najlepsze. Zdjęcia wyślesz, gdy odpiszę" : rysGr ? "ile będzie rysunków (do 25) i jak podpisać grupę na filmie. Zdjęcia prac wyślesz, gdy odpiszę" : grupa ? "wiek dzieci i o czym ma być bajka, np. o dzieleniu się zabawkami" : bajka ? "włosy, oczy, okulary, ulubiony zwierzak lub zabawka, o czym ma być bajka" : rys ? "ile rysunków (od 1 do 5), kto na nich jest i podpis dziecka na obrazek. Zdjęcia rysunków wyślesz, gdy odpiszę" : kartka ? "za co chcesz podziękować, np. „za pierogi i bajki przed snem”, albo gotowe życzenia do wpisania" : zwykle[1];
   };
